@@ -133,6 +133,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', syncHash))
             <GExternalLink
               class="pg-readme"
               :href="`https://github.com/graficos/graficos-ui/blob/main/packages/${activePage.slug}/README.md`"
+              has-icon
             >
               <GitHubIcon />
               Read the {{ activePage.slug }} README
