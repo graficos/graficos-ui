@@ -1,5 +1,11 @@
 # @graficos/g-avatar
 
+## 0.2.1
+
+### Patch Changes
+
+- 245bc0a: Show the avatar border on images only (fallbacks are borderless on graficos.net) and restore the staggered mobile menu reveal.
+
 ## 0.2.0
 
 ### Minor Changes
