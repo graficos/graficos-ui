@@ -1,0 +1,52 @@
+{
+  "name": "@graficos/g-section-title",
+  "version": "0.0.0",
+  "description": "Dashed section title block with optional subtitle and hatched pattern footer.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/graficos/graficos-ui.git",
+    "directory": "packages/g-section-title"
+  },
+  "homepage": "https://github.com/graficos/graficos-ui#readme",
+  "bugs": "https://github.com/graficos/graficos-ui/issues",
+  "keywords": [
+    "graficos",
+    "vue",
+    "design-system",
+    "g-section-title",
+    "section",
+    "title",
+    "heading",
+    "block"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "dependencies": {
+    "@graficos/g-dashed-box": "workspace:^",
+    "@graficos/g-theme": "workspace:^"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

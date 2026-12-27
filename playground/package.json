@@ -1,0 +1,37 @@
+{
+  "name": "playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "pnpm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@graficos/g-avatar": "workspace:*",
+    "@graficos/g-breadcrumb": "workspace:*",
+    "@graficos/g-button": "workspace:*",
+    "@graficos/g-card": "workspace:*",
+    "@graficos/g-dashed-box": "workspace:*",
+    "@graficos/g-docs-layout": "workspace:*",
+    "@graficos/g-external-link": "workspace:*",
+    "@graficos/g-footer": "workspace:*",
+    "@graficos/g-header": "workspace:*",
+    "@graficos/g-hero": "workspace:*",
+    "@graficos/g-logo": "workspace:*",
+    "@graficos/g-page-layout": "workspace:*",
+    "@graficos/g-pattern-edges": "workspace:*",
+    "@graficos/g-section-title": "workspace:*",
+    "@graficos/g-tag": "workspace:*",
+    "@graficos/g-theme": "workspace:*",
+    "@graficos/g-theme-switcher": "workspace:*",
+    "@graficos/g-time": "workspace:*",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}

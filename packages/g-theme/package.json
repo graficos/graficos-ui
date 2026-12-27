@@ -1,0 +1,38 @@
+{
+  "name": "@graficos/g-theme",
+  "version": "0.0.0",
+  "description": "Design tokens and base styles for the @graficos/g-* component packages.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/graficos/graficos-ui.git",
+    "directory": "packages/g-theme"
+  },
+  "homepage": "https://github.com/graficos/graficos-ui#readme",
+  "bugs": "https://github.com/graficos/graficos-ui/issues",
+  "keywords": [
+    "graficos",
+    "design-system",
+    "design-tokens",
+    "css"
+  ],
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./base.css": "./base.css",
+    "./style.css": "./style.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "tokens.css",
+    "base.css",
+    "style.css",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

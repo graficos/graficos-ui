@@ -1,0 +1,70 @@
+@import '@graficos/g-theme/tokens.css';
+
+.g-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--g-radius);
+  font-family: var(--g-font-sans);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.g-button:focus-visible {
+  outline: 2px solid var(--g-focus-ring);
+  outline-offset: 2px;
+}
+
+.g-button:disabled,
+.g-button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.g-button--md {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+}
+
+.g-button--sm {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+.g-button--solid {
+  background-color: var(--g-accent);
+  color: var(--g-on-accent);
+}
+
+.g-button--solid:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--g-color-corbeau);
+  color: var(--g-color-perfect-white);
+}
+
+.dark .g-button--solid:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--g-color-perfect-white);
+  color: var(--g-color-corbeau);
+}
+
+.g-button--dashed {
+  border: 1px dashed var(--g-accent);
+  background-color: color-mix(in oklab, var(--g-accent) 10%, transparent);
+  color: var(--g-text);
+}
+
+.dark .g-button--dashed {
+  background-color: oklab(0.2145 0.1481 0.1039 / 0.35);
+}
+
+.g-button--dashed:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: color-mix(in oklab, var(--g-accent) 20%, transparent);
+}

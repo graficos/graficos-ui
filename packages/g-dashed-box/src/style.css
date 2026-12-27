@@ -1,0 +1,10 @@
+@import '@graficos/g-theme/tokens.css';
+
+.g-dashed-box {
+  border: 1px dashed var(--g-accent);
+  background-color: color-mix(in oklab, var(--g-accent) 10%, transparent);
+}
+
+.dark .g-dashed-box {
+  background-color: oklab(0.2145 0.1481 0.1039 / 0.35);
+}

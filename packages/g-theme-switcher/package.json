@@ -1,0 +1,47 @@
+{
+  "name": "@graficos/g-theme-switcher",
+  "version": "0.0.0",
+  "description": "Light, system and dark theme switcher with view transitions.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/graficos/graficos-ui.git",
+    "directory": "packages/g-theme-switcher"
+  },
+  "homepage": "https://github.com/graficos/graficos-ui#readme",
+  "bugs": "https://github.com/graficos/graficos-ui/issues",
+  "keywords": [
+    "graficos",
+    "vue",
+    "design-system",
+    "g-theme-switcher"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "dependencies": {
+    "@graficos/g-theme": "workspace:^"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

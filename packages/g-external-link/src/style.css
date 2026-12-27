@@ -1,0 +1,24 @@
+@import '@graficos/g-theme/tokens.css';
+
+.g-external-link {
+  color: var(--g-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.g-external-link:hover {
+  text-decoration-color: var(--g-accent);
+}
+
+.g-external-link__icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.125em;
+}
+
+.g-external-link__pdf {
+  margin-left: 1px;
+  font-weight: 600;
+}

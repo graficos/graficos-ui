@@ -1,0 +1,52 @@
+{
+  "name": "@graficos/g-header",
+  "version": "0.0.0",
+  "description": "Site header block with logo, navigation links, actions slot and mobile menu.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/graficos/graficos-ui.git",
+    "directory": "packages/g-header"
+  },
+  "homepage": "https://github.com/graficos/graficos-ui#readme",
+  "bugs": "https://github.com/graficos/graficos-ui/issues",
+  "keywords": [
+    "graficos",
+    "vue",
+    "design-system",
+    "g-header",
+    "header",
+    "navbar",
+    "navigation",
+    "block"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "dependencies": {
+    "@graficos/g-logo": "workspace:^",
+    "@graficos/g-theme": "workspace:^"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

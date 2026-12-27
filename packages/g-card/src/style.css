@@ -1,0 +1,21 @@
+@import '@graficos/g-theme/tokens.css';
+
+.g-card {
+  overflow: hidden;
+  padding: 1rem 1.5rem;
+  border: 1px solid color-mix(in oklab, var(--g-color-blue-graphite) 15%, transparent);
+  background-color: var(--g-bg-elevated);
+  transition: border-color 150ms ease;
+}
+
+.dark .g-card {
+  border-color: transparent;
+}
+
+.g-card:hover {
+  border-color: color-mix(in oklab, var(--g-color-blue-graphite) 40%, transparent);
+}
+
+.dark .g-card:hover {
+  border-color: color-mix(in oklab, var(--g-color-perfect-white) 15%, transparent);
+}
