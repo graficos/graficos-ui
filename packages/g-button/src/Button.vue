@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import type { Component } from 'vue'
 
 defineOptions({ name: 'GButton' })
 
@@ -10,11 +11,13 @@ const props = withDefaults(
     variant?: 'solid' | 'dashed'
     size?: 'sm' | 'md'
     disabled?: boolean
+    linkComponent?: string | Component
   }>(),
   {
     variant: 'solid',
     size: 'md',
     type: 'button',
+    linkComponent: 'a',
   }
 )
 
@@ -23,7 +26,7 @@ const isLink = computed(() => props.href !== undefined)
 
 <template>
   <component
-    :is="isLink ? 'a' : 'button'"
+    :is="isLink ? linkComponent : 'button'"
     class="g-button"
     :class="[`g-button--${variant}`, `g-button--${size}`]"
     :href="isLink ? href : undefined"

@@ -1,31 +1,41 @@
 @import '@graficos/g-theme/tokens.css';
 @import '@graficos/g-dashed-box/style.css';
 
-.g-section-title__header {
-  padding: 1rem 1.25rem 0;
-  color: var(--g-text);
-  font-family: var(--g-font-mono);
-}
+@layer components {
+  .g-section-title__header {
+    color: var(--g-text);
+    font-family: var(--g-font-mono);
+  }
 
-.g-section-title__title {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
+  .dark .g-section-title__header {
+    font-weight: 100;
+  }
 
-.g-section-title__subtitle {
-  margin-top: 0.75rem;
-}
+  .g-section-title__title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
 
-.g-section-title__subtitle p {
-  margin: 0;
-}
+  .g-section-title__divider {
+    box-sizing: border-box;
+    width: 100%;
+    height: 1px;
+    margin: 0 0 1rem;
+    border-top: 1px dashed var(--g-accent);
+  }
 
-.g-section-title__pattern {
-  display: block;
-  width: 100%;
-  height: 1.5em;
-  margin-top: 0.75rem;
-  border-top: 1px dashed var(--g-accent);
+  .g-section-title__subtitle-text {
+    margin: 0 0 1rem;
+  }
+
+  .g-section-title__pattern {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 1.5em;
+    margin: 0;
+    border-top: 1px dashed var(--g-accent);
+  }
 }

@@ -1,35 +1,47 @@
 @import '@graficos/g-theme/tokens.css';
 
-.g-tag {
-  display: inline-block;
-  font-family: var(--g-font-mono);
-  font-size: 0.75rem;
-  line-height: 1.35;
-  text-decoration: none;
-}
+@layer components {
+  .g-tag {
+    display: inline-block;
+    font-family: var(--g-font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-decoration: none;
+  }
 
-.g-tag--outline {
-  padding: 0.125rem 0.5rem;
-  border: 1px solid color-mix(in oklab, var(--g-color-blue-graphite) 20%, transparent);
-  color: var(--g-text-muted);
-  transition:
-    border-color 150ms ease,
-    color 150ms ease;
-}
+  .g-tag--outline {
+    padding: 0.125rem 0.5rem;
+    border: 1px solid color-mix(in oklab, var(--g-color-blue-graphite) 20%, transparent);
+    color: var(--g-color-blue-graphite);
+    transition:
+      border-color 150ms ease,
+      color 150ms ease;
+  }
 
-.dark .g-tag--outline {
-  border-color: color-mix(in oklab, var(--g-color-perfect-white) 20%, transparent);
-}
+  .dark .g-tag--outline {
+    border-color: color-mix(in oklab, var(--g-color-perfect-white) 20%, transparent);
+    color: color-mix(in oklab, var(--g-color-perfect-white) 75%, transparent);
+  }
 
-a.g-tag--outline:hover {
-  border-color: var(--g-link);
-  color: var(--g-link);
-}
+  a.g-tag--outline:hover {
+    border-color: var(--g-link);
+    color: var(--g-link);
+  }
 
-.g-tag--solid {
-  padding: 0.125rem 0.375rem;
-  background-color: var(--g-accent);
-  color: var(--g-on-accent);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  .dark a.g-tag.g-tag--outline {
+    color: color-mix(in oklab, var(--g-color-perfect-white) 75%, transparent);
+  }
+
+  .dark a.g-tag.g-tag--outline:hover {
+    border-color: var(--g-color-often-orange);
+    color: var(--g-color-often-orange);
+  }
+
+  .g-tag--solid {
+    padding: 0.125rem 0.375rem;
+    background-color: var(--g-accent);
+    color: var(--g-on-accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
 }

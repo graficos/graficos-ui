@@ -1,23 +1,55 @@
 @import '@graficos/g-theme/tokens.css';
 
-.g-page-layout {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
+@layer components {
+  .g-page-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
 
-.g-page-layout__main {
-  flex: 1 1 0%;
-  min-width: 0;
-}
+  .g-page-layout__main {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
 
-.g-page-layout__main--contained {
-  width: 100%;
-  max-width: 80rem;
-  margin-inline: auto;
-  padding: 2.5rem clamp(1.25rem, 5vw, 2.5rem) 6rem;
-}
+  .g-page-layout__main--contained {
+    box-sizing: border-box;
+    width: 100%;
+    margin-inline: auto;
+    padding: 2.5rem 0 6rem;
+  }
 
-.g-page-layout__main--full {
-  width: 100%;
+  .g-page-layout__main--full {
+    width: 100%;
+  }
+
+  @media (min-width: 40rem) {
+    .g-page-layout__main--contained {
+      max-width: 40rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .g-page-layout__main--contained {
+      max-width: 48rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .g-page-layout__main--contained {
+      max-width: 64rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .g-page-layout__main--contained {
+      max-width: 80rem;
+    }
+  }
+
+  @media (min-width: 96rem) {
+    .g-page-layout__main--contained {
+      max-width: 96rem;
+    }
+  }
 }

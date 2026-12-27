@@ -21,7 +21,7 @@ import { GAvatar } from '@graficos/g-avatar'
 <GAvatar name="Mara" />
 ```
 
-Size defaults to `2rem`; override it with the `--g-avatar-size` custom property:
+Size defaults to `2rem`; override it with the `--g-avatar-size` custom property. The initial font-size scales with the size; override it with `--g-avatar-font-size`:
 
 ```vue
 <GAvatar name="Mara" style="--g-avatar-size: 1.75rem" />

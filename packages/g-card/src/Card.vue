@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 defineOptions({ name: 'GCard' })
 
 withDefaults(
   defineProps<{
-    as?: string
+    as?: string | Component
   }>(),
   {
     as: 'article',

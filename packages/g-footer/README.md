@@ -53,6 +53,7 @@ import { GFooter } from '@graficos/g-footer'
 | `tagline` | `string` | — | Second line under the name. |
 | `links` | `{ label: string; href: string; external?: boolean }[]` | `[]` | Compact variant link row. |
 | `groups` | `{ title: string; links: FooterLink[] }[]` | `[]` | Full variant titled link columns. |
+| `linkComponent` | `string \| Component` | `'a'` | Component used for links (for example `NuxtLink`; it must accept `href`). |
 
 ## Slots
 
@@ -65,7 +66,7 @@ import { GFooter } from '@graficos/g-footer'
 ## Notes
 
 - The footer inherits the same dark bar colours as the header in both themes.
-- Links are plain `<a>` elements with `external` support (`target="_blank"` +
-  `rel="noopener noreferrer"`).
+- Links render as `<a>` by default with `external` support (`target="_blank"` +
+  `rel="noopener noreferrer"`); pass a `linkComponent` for client-side routing.
 
 The source is in `packages/g-footer` in the [graficos-ui repo](https://github.com/graficos/graficos-ui).

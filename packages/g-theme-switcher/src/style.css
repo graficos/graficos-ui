@@ -1,68 +1,72 @@
 @import '@graficos/g-theme/tokens.css';
 
-.g-theme-switcher {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border: 1px solid color-mix(in oklab, var(--g-color-perfect-white) 20%, transparent);
-  border-radius: var(--g-radius-full);
-  background-color: color-mix(in oklab, var(--g-color-perfect-white) 10%, transparent);
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  backdrop-filter: blur(8px);
-}
+@layer components {
+  .g-theme-switcher {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid color-mix(in oklab, var(--g-color-perfect-white) 20%, transparent);
+    border-radius: var(--g-radius-full);
+    background-color: color-mix(in oklab, var(--g-color-perfect-white) 10%, transparent);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    backdrop-filter: blur(8px);
+  }
 
-.g-theme-switcher__indicator {
-  position: absolute;
-  top: 0.25rem;
-  left: 0.25rem;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid var(--g-color-perfect-white);
-  border-radius: var(--g-radius-full);
-  background-color: var(--g-color-perfect-white);
-  pointer-events: none;
-  transition: transform 300ms ease-out;
-}
+  .g-theme-switcher__indicator {
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--g-color-perfect-white);
+    border-radius: var(--g-radius-full);
+    background-color: var(--g-color-perfect-white);
+    pointer-events: none;
+    transition: transform 300ms ease-out;
+  }
 
-.g-theme-switcher__button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--g-radius-full);
-  background-color: transparent;
-  color: var(--g-color-perfect-white);
-  cursor: pointer;
-  transition: color 150ms ease;
-}
+  .g-theme-switcher__button {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: var(--g-radius-full);
+    background-color: transparent;
+    color: var(--g-color-perfect-white);
+    cursor: pointer;
+    transition: color 150ms ease;
+  }
 
-.g-theme-switcher__button:hover {
-  color: var(--g-color-often-orange);
-}
+  .g-theme-switcher__button:hover {
+    color: var(--g-color-often-orange);
+  }
 
-.g-theme-switcher__button--active {
-  color: var(--g-color-lush-aqua);
-}
+  .g-theme-switcher__button--active {
+    color: var(--g-color-lush-aqua);
+  }
 
-.dark .g-theme-switcher__button--active {
-  color: var(--g-color-corbeau);
-}
+  .dark .g-theme-switcher__button--active {
+    color: var(--g-color-corbeau);
+  }
 
-.g-theme-switcher__button:focus-visible {
-  outline: 2px solid var(--g-color-often-orange);
-  outline-offset: 2px;
-}
+  .g-theme-switcher__button:focus-visible {
+    outline: 2px solid var(--g-color-often-orange);
+    outline-offset: 2px;
+  }
 
-.g-theme-switcher__icon {
-  display: block;
-  width: 1.375rem;
-  height: 1.375rem;
+  .g-theme-switcher__icon {
+    display: block;
+    width: 1.375rem;
+    height: 1.375rem;
+    max-width: 100%;
+  }
 }
 
 /* View transition: the new palette sweeps in from the top-right along a slanted edge. */

@@ -20,9 +20,10 @@ const showSubtitle = computed(() => Boolean(slots.subtitle || props.subtitle))
       <slot>
         <h2 v-if="title" class="g-section-title__title">{{ title }}</h2>
       </slot>
+      <div v-if="showSubtitle" class="g-section-title__divider" aria-hidden="true" />
       <div v-if="showSubtitle" class="g-section-title__subtitle">
         <slot name="subtitle">
-          <p v-if="subtitle">{{ subtitle }}</p>
+          <p v-if="subtitle" class="g-section-title__subtitle-text">{{ subtitle }}</p>
         </slot>
       </div>
     </header>

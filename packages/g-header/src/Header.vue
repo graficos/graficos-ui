@@ -1,20 +1,27 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
+import type { Component } from 'vue'
 import { GLogo } from '@graficos/g-logo'
 import type { HeaderLink } from './types'
 
 defineOptions({ name: 'GHeader' })
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     links?: HeaderLink[]
+    mobileLinks?: HeaderLink[]
     sticky?: boolean
+    linkComponent?: string | Component
   }>(),
   {
     links: () => [],
+    mobileLinks: undefined,
     sticky: true,
+    linkComponent: 'a',
   }
 )
+
+const resolvedMobileLinks = computed(() => props.mobileLinks ?? props.links)
 
 const menuId = `g-header-menu-${useId()}`
 const open = ref(false)
@@ -39,6 +46,10 @@ function unlockScroll() {
 function close(returnFocus = false) {
   open.value = false
   if (returnFocus) nextTick(() => burgerEl.value?.focus())
+}
+
+function handleMenuClick(event: MouseEvent) {
+  if ((event.target as HTMLElement | null)?.closest('a')) close()
 }
 
 function handleKeydown(event: KeyboardEvent) {
@@ -69,15 +80,21 @@ onBeforeUnmount(() => {
     <div class="g-header__inner">
       <div class="g-header__brand">
         <slot name="brand">
-          <a class="g-header__logo" href="/" aria-label="Go to home page">
-            <GLogo />
-          </a>
+          <component
+            :is="linkComponent"
+            class="g-header__logo"
+            href="/"
+            aria-label="Go to Home Page"
+          >
+            <GLogo label="graficos.net Logo" />
+          </component>
         </slot>
       </div>
 
       <ul v-if="links.length" class="g-header__links">
         <li v-for="link in links" :key="link.href">
-          <a
+          <component
+            :is="linkComponent"
             class="g-header__link"
             :class="{ 'g-header__link--active': link.active }"
             :href="link.href"
@@ -87,16 +104,16 @@ onBeforeUnmount(() => {
             :aria-current="link.active ? 'page' : undefined"
           >
             {{ link.label }}
-          </a>
+          </component>
         </li>
       </ul>
 
       <div class="g-header__right">
         <div v-if="$slots.actions" class="g-header__actions g-header__actions--desktop">
-          <slot name="actions" />
+          <slot name="actions" :close="close" />
         </div>
         <button
-          v-if="links.length || $slots.actions"
+          v-if="resolvedMobileLinks.length || $slots.actions"
           ref="burgerEl"
           type="button"
           class="g-header__burger"
@@ -121,25 +138,27 @@ onBeforeUnmount(() => {
         class="g-header__menu"
         tabindex="-1"
         aria-label="Mobile navigation"
+        @click="handleMenuClick"
       >
-        <ul v-if="links.length" class="g-header__menu-links">
-          <li v-for="link in links" :key="link.href">
-            <a
+        <ul v-if="resolvedMobileLinks.length" class="g-header__menu-links">
+          <li v-for="link in resolvedMobileLinks" :key="link.href">
+            <component
+              :is="linkComponent"
               class="g-header__menu-link"
               :class="{ 'g-header__menu-link--active': link.active }"
               :href="link.href"
-              :title="link.title ?? link.label"
+              :title="link.title"
               :target="link.external ? '_blank' : undefined"
               :rel="link.external ? 'noopener noreferrer' : undefined"
               :aria-current="link.active ? 'page' : undefined"
               @click="close()"
             >
               {{ link.label }}
-            </a>
+            </component>
           </li>
         </ul>
         <div v-if="$slots.actions" class="g-header__actions g-header__actions--mobile">
-          <slot name="actions" />
+          <slot name="actions" :close="close" />
         </div>
       </nav>
     </Transition>

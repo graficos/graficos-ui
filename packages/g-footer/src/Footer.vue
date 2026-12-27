@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 import type { FooterGroup, FooterLink } from './types'
 
 defineOptions({ name: 'GFooter' })
@@ -10,11 +11,13 @@ withDefaults(
     tagline?: string
     links?: FooterLink[]
     groups?: FooterGroup[]
+    linkComponent?: string | Component
   }>(),
   {
     variant: 'compact',
     links: () => [],
     groups: () => [],
+    linkComponent: 'a',
   }
 )
 </script>
@@ -33,14 +36,15 @@ withDefaults(
       </div>
 
       <nav v-if="links.length" class="g-footer__links" aria-label="Footer">
-        <a
+        <component
+          :is="linkComponent"
           v-for="link in links"
           :key="link.href"
           class="g-footer__link"
           :href="link.href"
           :target="link.external ? '_blank' : undefined"
           :rel="link.external ? 'noopener noreferrer' : undefined"
-        >{{ link.label }}</a>
+        >{{ link.label }}</component>
       </nav>
     </div>
 
@@ -64,12 +68,13 @@ withDefaults(
           <h2 class="g-footer__group-title">{{ group.title }}</h2>
           <ul class="g-footer__group-list">
             <li v-for="link in group.links" :key="link.href">
-              <a
+              <component
+                :is="linkComponent"
                 class="g-footer__link"
                 :href="link.href"
                 :target="link.external ? '_blank' : undefined"
                 :rel="link.external ? 'noopener noreferrer' : undefined"
-              >{{ link.label }}</a>
+              >{{ link.label }}</component>
             </li>
           </ul>
         </nav>

@@ -27,8 +27,9 @@ import { GButton } from '@graficos/g-button'
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `'solid' \| 'dashed'` | `'solid'` | Solid orange action or dashed secondary action. |
-| `size` | `'sm' \| 'md'` | `'md'` | Padding and text size. |
-| `href` | `string` | — | Renders an `<a>` instead of a `<button>`. For SPA routing wrap with your router link or use `href`. |
+| `size` | `'sm' \| 'md'` | `'md'` | Compact padding and text size, or regular pill size that inherits the surrounding font-size. |
+| `href` | `string` | — | Renders a link instead of a `<button>`. |
+| `linkComponent` | `string \| Component` | `'a'` | Component used when `href` is set (for example `NuxtLink`; it must accept `href`). |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type (ignored when `href` is set). |
 | `disabled` | `boolean` | `false` | Disables the button; sets `aria-disabled` and removes tab focus on links. |
 

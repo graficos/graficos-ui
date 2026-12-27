@@ -471,3 +471,65 @@ describe('GDocsLayout', () => {
     wrapper.unmount()
   })
 })
+
+describe('linkComponent adapter', () => {
+  const StubLink = defineComponent({
+    props: { href: { type: String, default: '' } },
+    setup: (props, { slots }) => () => h('a', { class: 'stub-link', href: props.href }, slots.default?.()),
+  })
+
+  it('uses the adapter in button, tag and breadcrumb links', () => {
+    const button = mount(GButton, {
+      props: { href: '/contact', linkComponent: StubLink },
+      slots: { default: 'Contact' },
+    })
+    expect(button.find('a.stub-link.g-button').attributes('href')).toBe('/contact')
+
+    const tag = mount(GTag, {
+      props: { href: '/topics/css', linkComponent: StubLink },
+      slots: { default: 'CSS' },
+    })
+    expect(tag.find('a.stub-link.g-tag').attributes('href')).toBe('/topics/css')
+
+    const breadcrumb = mount(GBreadcrumb, {
+      props: { linkComponent: StubLink, items: [{ label: 'Home', href: '/' }, { label: 'Now' }] },
+    })
+    expect(breadcrumb.find('a.stub-link.g-breadcrumb__link').attributes('href')).toBe('/')
+  })
+
+  it('uses the adapter in header links and the logo, and supports mobileLinks', () => {
+    const wrapper = mount(GHeader, {
+      props: {
+        linkComponent: StubLink,
+        links: [{ label: 'Blog', href: '/blog' }],
+        mobileLinks: [
+          { label: 'Home', href: '/' },
+          { label: 'Blog', href: '/blog' },
+        ],
+      },
+    })
+    expect(wrapper.get('.g-header__logo.stub-link').attributes('href')).toBe('/')
+    expect(wrapper.findAll('.g-header__link.stub-link')).toHaveLength(1)
+    expect(wrapper.findAll('.g-header__menu-link')).toHaveLength(0)
+  })
+
+  it('uses the adapter in footer group links', () => {
+    const wrapper = mount(GFooter, {
+      props: {
+        variant: 'full',
+        linkComponent: StubLink,
+        groups: [{ title: 'Navigation', links: [{ label: 'Home', href: '/' }] }],
+      },
+    })
+    expect(wrapper.find('.g-footer__group a.stub-link.g-footer__link').attributes('href')).toBe('/')
+  })
+})
+
+describe('GSectionTitle divider', () => {
+  it('renders a divider only when a subtitle is present', () => {
+    expect(mount(GSectionTitle, { props: { title: 'Title' } }).find('.g-section-title__divider').exists()).toBe(false)
+    expect(
+      mount(GSectionTitle, { props: { title: 'Title', subtitle: 'Sub' } }).find('.g-section-title__divider').exists()
+    ).toBe(true)
+  })
+})

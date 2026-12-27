@@ -32,7 +32,7 @@ import { GPageLayout } from '@graficos/g-page-layout'
 ```
 
 Use `container="full"` for full-bleed pages such as the graficos.net home page; `contained`
-caps the main column at `80rem` and adds vertical padding.
+uses graficos.net's container breakpoints (up to `96rem`) and adds `2.5rem`/`6rem` vertical padding.
 
 ## Props
 

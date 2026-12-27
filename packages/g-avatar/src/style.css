@@ -1,19 +1,21 @@
 @import '@graficos/g-theme/tokens.css';
 
-.g-avatar {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: var(--g-avatar-size, 2rem);
-  height: var(--g-avatar-size, 2rem);
-  border: 1px solid var(--g-border);
-  border-radius: var(--g-radius-full);
-  background-color: var(--g-bg-inset);
-  color: var(--g-text);
-  font-family: var(--g-font-mono);
-  font-size: calc(var(--g-avatar-size, 2rem) * 0.4375);
-  font-weight: 700;
-  line-height: 1;
-  object-fit: cover;
+@layer components {
+  .g-avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--g-avatar-size, 2rem);
+    height: var(--g-avatar-size, 2rem);
+    border: 1px solid var(--g-border);
+    border-radius: var(--g-radius-full);
+    background-color: var(--g-bg-inset);
+    color: var(--g-text);
+    font-family: var(--g-font-mono);
+    font-size: var(--g-avatar-font-size, calc(var(--g-avatar-size, 2rem) * 0.4375));
+    font-weight: 700;
+    line-height: 1;
+    object-fit: cover;
+  }
 }

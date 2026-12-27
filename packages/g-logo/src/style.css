@@ -1,8 +1,10 @@
 @import '@graficos/g-theme/tokens.css';
 
-.g-logo {
-  display: inline-block;
-  width: auto;
-  height: 1.5em;
-  color: inherit;
+@layer components {
+  .g-logo {
+    display: inline-block;
+    width: auto;
+    height: 1.5em;
+    color: inherit;
+  }
 }

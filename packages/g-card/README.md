@@ -27,7 +27,7 @@ import { GCard } from '@graficos/g-card'
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `as` | `string` | `'article'` | Element or component rendered as the card root. |
+| `as` | `string \| Component` | `'article'` | Element or component rendered as the card root (for example `NuxtLink`). |
 
 ## Slots
 

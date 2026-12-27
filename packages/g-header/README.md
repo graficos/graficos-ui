@@ -1,7 +1,7 @@
 # @graficos/g-header
 
 Site header block (navbar): dark graficos.net bar with the brand logo, navigation
-links, an `actions` slot and a full-screen burger menu below 768px.
+links, an `actions` slot and a full-screen burger menu below 640px.
 
 ## Install
 
@@ -44,19 +44,21 @@ const links = [
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `links` | `{ label: string; href: string; title?: string; active?: boolean; external?: boolean }[]` | `[]` | Desktop navigation links and mobile menu items. |
+| `links` | `{ label: string; href: string; title?: string; active?: boolean; external?: boolean }[]` | `[]` | Desktop navigation links. |
+| `mobileLinks` | `HeaderLink[]` | `links` | Mobile menu items when they differ from the desktop links. |
 | `sticky` | `boolean` | `true` | Keeps the bar sticky at the top of the viewport. |
+| `linkComponent` | `string \| Component` | `'a'` | Component used for internal links (for example `NuxtLink`; it must accept `href`). |
 
 ## Slots
 
 | Slot | Description |
 | --- | --- |
 | `brand` | Replaces the default logo link to `/`. |
-| `actions` | Right-side content (theme switcher, socials, ...). Rendered in the desktop bar and in the mobile menu; instances share state. |
+| `actions` | Right-side content (theme switcher, socials, ...). Rendered in the desktop bar and in the mobile menu; instances share state. Receives `close`, a function that closes the mobile menu. |
 
 ## Notes
 
-- Links are plain `<a>` elements; pass `active: true` for the current page.
+- Links render as `<a>` by default; pass a `linkComponent` (for example `NuxtLink`) for client-side routing and `active: true` for the current page.
 - External links get `target="_blank"` and `rel="noopener noreferrer"`.
 - The mobile menu closes on link click or Escape, locks body scroll and focuses the menu.
 - The header is always dark (blue-graphite in light mode, corbeau in dark mode).

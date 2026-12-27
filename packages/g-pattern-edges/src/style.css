@@ -1,46 +1,48 @@
 @import '@graficos/g-theme/tokens.css';
 
-.g-pattern-edges {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  isolation: isolate;
-  pointer-events: none;
-}
+@layer components {
+  .g-pattern-edges {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    isolation: isolate;
+    pointer-events: none;
+  }
 
-.g-pattern-edges__edge {
-  position: absolute;
-  background-image: repeating-linear-gradient(
-    315deg,
-    var(--g-accent) 0,
-    var(--g-accent) 1px,
-    transparent 0,
-    transparent 50%
-  );
-  background-size: 10px 10px;
-  background-attachment: fixed;
-}
+  .g-pattern-edges__edge {
+    position: absolute;
+    background-image: repeating-linear-gradient(
+      315deg,
+      var(--g-accent) 0,
+      var(--g-accent) 1px,
+      transparent 0,
+      transparent 50%
+    );
+    background-size: 10px 10px;
+    background-attachment: fixed;
+  }
 
-.g-pattern-edges__edge--top {
-  top: 0;
-  right: 0;
-  left: 0;
-}
+  .g-pattern-edges__edge--top {
+    top: 0;
+    right: 0;
+    left: 0;
+  }
 
-.g-pattern-edges__edge--right {
-  top: 0;
-  right: 0;
-  bottom: 0;
-}
+  .g-pattern-edges__edge--right {
+    top: 0;
+    right: 0;
+    bottom: 0;
+  }
 
-.g-pattern-edges__edge--bottom {
-  right: 0;
-  bottom: 0;
-  left: 0;
-}
+  .g-pattern-edges__edge--bottom {
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
 
-.g-pattern-edges__edge--left {
-  top: 0;
-  bottom: 0;
-  left: 0;
+  .g-pattern-edges__edge--left {
+    top: 0;
+    bottom: 0;
+    left: 0;
+  }
 }

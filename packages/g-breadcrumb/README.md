@@ -32,5 +32,6 @@ import { GBreadcrumb } from '@graficos/g-breadcrumb'
 | --- | --- | --- | --- |
 | `items` | `{ label: string; href?: string }[]` | — (required) | Trail from root to current page. An item without `href` renders as the current page. |
 | `ariaLabel` | `string` | `'Breadcrumb'` | `aria-label` of the `<nav>`. |
+| `linkComponent` | `string \| Component` | `'a'` | Component used for links (for example `NuxtLink`; it must accept `href`). |
 
 The source is in `packages/g-breadcrumb` in the [graficos-ui repo](https://github.com/graficos/graficos-ui).

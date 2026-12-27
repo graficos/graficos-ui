@@ -26,7 +26,8 @@ import { GTag } from '@graficos/g-tag'
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `'outline' \| 'solid'` | `'outline'` | Outline tag or uppercase solid category badge. |
-| `href` | `string` | — | Renders an `<a>` instead of a `<span>`. |
+| `href` | `string` | — | Renders a link instead of a `<span>`. |
+| `linkComponent` | `string \| Component` | `'a'` | Component used when `href` is set (for example `NuxtLink`; it must accept `href`). |
 
 ## Slots
 
