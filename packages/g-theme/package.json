@@ -1,6 +1,6 @@
 {
   "name": "@graficos/g-theme",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Design tokens and base styles for the @graficos/g-* component packages.",
   "license": "MIT",
   "type": "module",

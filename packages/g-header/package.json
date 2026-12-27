@@ -1,6 +1,6 @@
 {
   "name": "@graficos/g-header",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Site header block with logo, navigation links, actions slot and mobile menu.",
   "license": "MIT",
   "type": "module",
