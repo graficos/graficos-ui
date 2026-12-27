@@ -14,7 +14,7 @@
     font-family: var(--g-font-mono);
     font-size: var(--g-avatar-font-size, calc(var(--g-avatar-size, 2rem) * 0.4375));
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.5;
     object-fit: cover;
   }
 
