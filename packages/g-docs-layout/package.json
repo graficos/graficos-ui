@@ -1,6 +1,6 @@
 {
   "name": "@graficos/g-docs-layout",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Documentation layout template with collapsible sidebar, content and aside slots.",
   "license": "MIT",
   "type": "module",
