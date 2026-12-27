@@ -1,6 +1,6 @@
 {
   "name": "@graficos/g-external-link",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "External link with safe rel attributes, optional icon and PDF marker.",
   "license": "MIT",
   "type": "module",
