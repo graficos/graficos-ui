@@ -1,6 +1,6 @@
 {
   "name": "@graficos/g-avatar",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Circular avatar with image and initials fallback.",
   "license": "MIT",
   "type": "module",
