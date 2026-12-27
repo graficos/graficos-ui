@@ -4,7 +4,7 @@ import { useColorMode, type ColorMode } from './useColorMode'
 
 defineOptions({ name: 'GThemeSwitcher' })
 
-const modes: ColorMode[] = ['light', 'system', 'dark']
+const modes: ColorMode[] = ['dark', 'light', 'system']
 
 const labels: Record<ColorMode, string> = {
   dark: 'Switch to dark mode',

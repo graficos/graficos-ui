@@ -4,7 +4,7 @@ export type ColorMode = 'light' | 'dark' | 'system'
 export type ResolvedColorMode = 'light' | 'dark'
 
 const STORAGE_KEY = 'g-color-mode'
-const MODES: ColorMode[] = ['light', 'system', 'dark']
+const MODES: ColorMode[] = ['dark', 'light', 'system']
 
 const preference = ref<ColorMode>('system')
 const resolved = ref<ResolvedColorMode>('light')

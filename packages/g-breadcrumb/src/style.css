@@ -6,7 +6,7 @@
     font-size: 0.875rem;
   }
 
-  .g-breadcrumb__list {
+  .g-breadcrumb .g-breadcrumb__list {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -16,7 +16,7 @@
     list-style: none;
   }
 
-  .g-breadcrumb__item {
+  .g-breadcrumb .g-breadcrumb__item {
     display: flex;
     align-items: center;
     gap: 0.5rem;
