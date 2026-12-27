@@ -93,10 +93,10 @@ import { GButton } from '@graficos/g-button'
       <p class="intro-statement__eyebrow">Open source, personal first</p>
       <p class="intro-statement__text">
         g-* is an open-source design system under the MIT license, created first and foremost
-        for personal use across Graficos sites: graficos.net, the nuxt-comments docs and
+        for personal use across the graficos.net sites: graficos.net, the nuxt-comments docs and
         upcoming projects. You are welcome to read it, learn from it and reuse it, but it is
         not a general-purpose library with outside support or stability guarantees — it
-        evolves with Graficos' needs.
+        evolves with graficos.net's needs.
       </p>
     </GDashedBox>
 
@@ -174,7 +174,6 @@ import { GButton } from '@graficos/g-button'
 }
 
 .intro-statement__text {
-  max-width: 72ch;
   margin: 0;
   color: var(--g-text);
   font-size: 0.94rem;
@@ -186,7 +185,6 @@ import { GButton } from '@graficos/g-button'
 }
 
 .intro-text {
-  max-width: 72ch;
   margin: 0 0 1rem;
   color: var(--g-text-muted);
   font-size: 0.95rem;

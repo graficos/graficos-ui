@@ -5,6 +5,25 @@
   box-sizing: border-box;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pg-github-icon {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+
 body {
   line-height: 1.5;
 }
@@ -68,24 +87,79 @@ code {
   margin-left: auto;
 }
 
-.pg-header__link {
+.pg-icon-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  color: var(--g-color-perfect-white);
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.pg-icon-link:hover {
+  background-color: color-mix(in oklab, var(--g-color-perfect-white) 10%, transparent);
+  color: var(--g-color-often-orange);
+}
+
+.dark .pg-icon-link {
+  color: var(--g-color-often-orange);
+}
+
+.dark .pg-icon-link:hover {
+  color: var(--g-color-perfect-white);
+}
+
+.pg-icon-link:focus-visible {
+  outline: 2px solid var(--g-color-often-orange);
+  outline-offset: 2px;
+}
+
+.pg-icon-link .pg-github-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.pg-footer {
+  border-top: 1px solid var(--g-header-border);
+  background-color: var(--g-header-bg);
+  color: var(--g-header-text);
+}
+
+.pg-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+}
+
+.pg-footer__link {
   font-family: var(--g-font-mono);
   font-size: 0.8rem;
   color: var(--g-color-perfect-white);
   text-decoration: none;
 }
 
-.pg-header__link:hover {
+.pg-footer__link:hover {
   color: var(--g-color-often-orange);
   text-decoration: underline;
+  text-decoration-color: var(--g-color-often-orange);
   text-underline-offset: 4px;
 }
 
-.dark .pg-header__link {
+.dark .pg-footer__link {
   color: var(--g-color-often-orange);
 }
 
-.dark .pg-header__link:hover {
+.dark .pg-footer__link:hover {
   color: var(--g-color-perfect-white);
 }
 
@@ -154,13 +228,6 @@ code {
   background-color: var(--g-accent);
 }
 
-.pg-sidebar__note {
-  margin: auto 0 0;
-  font-family: var(--g-font-mono);
-  font-size: 0.7rem;
-  line-height: 1.6;
-  color: var(--g-text-muted);
-}
 
 .pg-main {
   min-width: 0;
@@ -349,15 +416,16 @@ code {
 }
 
 .pg-readme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
   font-family: var(--g-font-mono);
   font-size: 0.8rem;
-  color: var(--g-link);
-  text-decoration: none;
 }
 
-.pg-readme:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.pg-readme .pg-github-icon {
+  width: 1em;
+  height: 1em;
 }
 
 /* Demo helpers */
@@ -641,10 +709,6 @@ code {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 0.25rem;
-  }
-
-  .pg-sidebar__note {
-    display: none;
   }
 
   .pg-main {

@@ -60,7 +60,6 @@ const credits = [
 }
 
 .credits__lede {
-  max-width: 64ch;
   margin: 1.25rem 0 1.5rem;
   color: var(--g-text-muted);
   font-size: 0.95rem;

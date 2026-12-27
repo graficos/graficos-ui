@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { GExternalLink } from '@graficos/g-external-link'
 import { GLogo } from '@graficos/g-logo'
 import { GThemeSwitcher } from '@graficos/g-theme-switcher'
 import CodeBlock from './components/CodeBlock.vue'
+import GitHubIcon from './components/GitHubIcon.vue'
 import { pages, type ComponentGroup, type Page } from './registry'
 
 const slugFromHash = () => window.location.hash.replace(/^#\/?/, '') || pages[0]!.slug
@@ -34,18 +36,21 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', syncHash))
 <template>
   <div class="pg-shell">
     <header class="pg-header">
-      <a class="pg-brand" href="#/home" aria-label="graficos design system playground home">
+      <a class="pg-brand" href="#/home" aria-label="graficos.net design system playground home">
         <GLogo class="pg-brand__logo" />
         <span class="pg-brand__name">g-*</span>
       </a>
-      <span class="pg-header__tag">graficos design system</span>
+      <span class="pg-header__tag">graficos.net design system</span>
       <div class="pg-header__actions">
         <a
-          class="pg-header__link"
+          class="pg-icon-link"
           href="https://github.com/graficos/graficos-ui"
           target="_blank"
           rel="noopener noreferrer"
-        >GitHub</a>
+        >
+          <GitHubIcon />
+          <span class="sr-only">graficos-ui on GitHub</span>
+        </a>
         <GThemeSwitcher />
       </div>
     </header>
@@ -65,7 +70,6 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', syncHash))
             </li>
           </ul>
         </nav>
-        <p class="pg-sidebar__note">Grouped like daisyUI (Actions, Data display, Navigation, Layout) plus Foundations and Templates. Every package is published independently under the <code>@graficos</code> scope.</p>
       </aside>
 
       <main class="pg-main" :class="{ 'pg-main--overview': activePage.kind === 'overview' }">
@@ -126,15 +130,36 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', syncHash))
           </section>
 
           <footer class="pg-page__footer">
-            <a
+            <GExternalLink
               class="pg-readme"
               :href="`https://github.com/graficos/graficos-ui/blob/main/packages/${activePage.slug}/README.md`"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Read the {{ activePage.slug }} README ↗</a>
+            >
+              <GitHubIcon />
+              Read the {{ activePage.slug }} README
+            </GExternalLink>
           </footer>
         </article>
       </main>
     </div>
+
+    <footer class="pg-footer">
+      <div class="pg-footer__inner">
+        <a
+          class="pg-footer__link"
+          href="https://graficos.net"
+          target="_blank"
+          rel="noopener noreferrer"
+        >graficos.net</a>
+        <a
+          class="pg-icon-link"
+          href="https://github.com/graficos/graficos-ui"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <GitHubIcon />
+          <span class="sr-only">graficos-ui on GitHub</span>
+        </a>
+      </div>
+    </footer>
   </div>
 </template>

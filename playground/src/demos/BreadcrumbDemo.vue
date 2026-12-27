@@ -8,7 +8,7 @@ import { GBreadcrumb } from '@graficos/g-breadcrumb'
       :items="[
         { label: 'Home', href: '#/g-breadcrumb' },
         { label: 'Blog', href: '#/g-breadcrumb' },
-        { label: 'Building graficos-ui' },
+        { label: 'Building graficos.net' },
       ]"
     />
     <GBreadcrumb

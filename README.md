@@ -1,4 +1,4 @@
-# graficos design system (`g-*`)
+# graficos.net design system (`g-*`)
 
 Vue 3 components, blocks, templates and design tokens shared by
 [graficos.net](https://graficos.net) and the
@@ -6,7 +6,7 @@ Vue 3 components, blocks, templates and design tokens shared by
 packages under the `@graficos` npm scope.
 
 g-* is **open source under the MIT license**, but it is built and maintained primarily for
-**personal use across Graficos sites** (graficos.net, the nuxt-comments docs and upcoming
+**personal use across graficos.net sites** (graficos.net, the nuxt-comments docs and upcoming
 projects). It is not a general-purpose library with an outside support or stability
 commitment — the API evolves with those sites. See the playground's Introduction page for
 the full statement and credits.

@@ -73,7 +73,7 @@ export const pages: Page[] = [
     slug: 'home',
     name: 'Home',
     group: 'Overview',
-    description: 'The graficos design system: open source, personal first.',
+    description: 'The graficos.net design system: open source, personal first.',
     kind: 'overview',
     custom: HomePage,
   },

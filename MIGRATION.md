@@ -128,7 +128,7 @@ core:
 - **Header actions duplication**: `GHeader` renders its `actions` slot in the desktop bar
   and in the mobile menu. `GThemeSwitcher` stays in sync because it shares module state;
   avoid actions with duplicate DOM ids or expensive side effects.
-- **Footer full variant**: the graficos footer's sticker image and social icons live in
+- **Footer full variant**: the graficos.net footer's sticker image and social icons live in
   the `media` and `actions` slots; the dashed triangle is decoration, not built in.
 - **Theme switcher surface**: `GThemeSwitcher` is styled for dark bars (header/footer in
   both modes). The docs sidebar toggle on a light surface still needs a variant.
