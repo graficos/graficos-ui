@@ -25,6 +25,7 @@ const resolvedMobileLinks = computed(() => props.mobileLinks ?? props.links)
 
 const menuId = `g-header-menu-${useId()}`
 const open = ref(false)
+const shown = ref(false)
 const menuEl = ref<HTMLElement | null>(null)
 const burgerEl = ref<HTMLButtonElement | null>(null)
 let scrollLocked = false
@@ -52,6 +53,18 @@ function handleMenuClick(event: MouseEvent) {
   if ((event.target as HTMLElement | null)?.closest('a')) close()
 }
 
+function itemStyle(index: number) {
+  return {
+    transitionDelay: shown.value ? `${index * 100}ms` : '0ms',
+    opacity: shown.value ? 1 : 0,
+    transform: shown.value ? 'translateX(0)' : 'translateX(16px)',
+  }
+}
+
+function actionsStyle() {
+  return itemStyle(resolvedMobileLinks.value.length)
+}
+
 function handleKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape' && open.value) close(true)
 }
@@ -62,8 +75,12 @@ watch(open, async (isOpen) => {
     lockScroll()
     document.addEventListener('keydown', handleKeydown)
     await nextTick()
+    requestAnimationFrame(() => {
+      shown.value = true
+    })
     menuEl.value?.focus()
   } else {
+    shown.value = false
     unlockScroll()
     document.removeEventListener('keydown', handleKeydown)
   }
@@ -141,7 +158,7 @@ onBeforeUnmount(() => {
         @click="handleMenuClick"
       >
         <ul v-if="resolvedMobileLinks.length" class="g-header__menu-links">
-          <li v-for="link in resolvedMobileLinks" :key="link.href">
+          <li v-for="(link, index) in resolvedMobileLinks" :key="link.href" :style="itemStyle(index)">
             <component
               :is="linkComponent"
               class="g-header__menu-link"
@@ -157,7 +174,11 @@ onBeforeUnmount(() => {
             </component>
           </li>
         </ul>
-        <div v-if="$slots.actions" class="g-header__actions g-header__actions--mobile">
+        <div
+          v-if="$slots.actions"
+          class="g-header__actions g-header__actions--mobile"
+          :style="actionsStyle()"
+        >
           <slot name="actions" :close="close" />
         </div>
       </nav>
