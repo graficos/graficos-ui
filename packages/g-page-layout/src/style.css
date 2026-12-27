@@ -7,6 +7,11 @@
     min-height: 100vh;
   }
 
+  .g-page-layout__header {
+    /* Let sticky headers (GHeader) stick to the viewport instead of this wrapper. */
+    display: contents;
+  }
+
   .g-page-layout__main {
     flex: 1 1 0%;
     min-width: 0;
