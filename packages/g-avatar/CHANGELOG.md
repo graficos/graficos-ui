@@ -1,5 +1,11 @@
 # @graficos/g-avatar
 
+## 0.2.2
+
+### Patch Changes
+
+- 18485da: Match graficos.net avatar initials baseline by inheriting the 1.5 line-height used by the site.
+
 ## 0.2.1
 
 ### Patch Changes
