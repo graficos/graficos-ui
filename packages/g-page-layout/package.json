@@ -1,6 +1,6 @@
 {
   "name": "@graficos/g-page-layout",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Page layout template with header, contained or full main, and footer slots.",
   "license": "MIT",
   "type": "module",

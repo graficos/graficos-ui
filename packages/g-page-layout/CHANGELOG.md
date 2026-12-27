@@ -1,5 +1,11 @@
 # @graficos/g-page-layout
 
+## 0.2.1
+
+### Patch Changes
+
+- 1c3d273: Make the header slot wrapper `display: contents` so a sticky `GHeader` sticks to the viewport as documented.
+
 ## 0.2.0
 
 ### Minor Changes
