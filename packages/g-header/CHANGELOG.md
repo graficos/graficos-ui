@@ -1,5 +1,11 @@
 # @graficos/g-header
 
+## 0.2.1
+
+### Patch Changes
+
+- 9634e7c: Match the remaining graficos.net layout details: theme switcher order (dark, light, system), header link alignment and logo hit area, breadcrumb list resets against prose lists, footer group spacing and desktop padding.
+
 ## 0.2.0
 
 ### Minor Changes
