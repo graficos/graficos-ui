@@ -235,10 +235,23 @@ pnpm version-packages   # apply version bumps and changelogs
 pnpm release            # build + changeset publish
 ```
 
-`.changeset/initial-release.md` is pending: the first version PR turns every package from
-`0.0.0` into `0.1.0`. On push to `main`, `.github/workflows/publish.yml` opens/updates the
-version PR or publishes the packed packages; configure npm trusted publishing (OIDC) for
-the `@graficos` scope/repository or provide an npm token to the workflow.
+The first version PR bumped every package to `0.1.0`. On push to `main`,
+`.github/workflows/publish.yml` opens/updates the version PR or publishes the packed
+packages.
+
+**First publish (npm bootstrap):** npm only lets you add a trusted publisher (OIDC) to a
+package that already exists, so the very first `0.1.0` publish has to run from a machine
+logged in to npm (`npm login`, or an npm token in the environment):
+
+```bash
+npm login --auth-type=web
+pnpm release
+```
+
+After the packages exist on npm, add a GitHub Actions trusted publisher **per package**
+(owner `graficos`, repository `graficos-ui`, workflow `publish.yml`, allowed action
+`npm publish`) — on npmjs.com under each package's Settings → Trusted publishing, or with
+the `npm trust` CLI — so subsequent version PRs publish without tokens.
 
 ## License
 
