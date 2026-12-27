@@ -5,6 +5,12 @@ Vue 3 components, blocks, templates and design tokens shared by
 [nuxt-comments docs](https://nuxt-comments.graficos.net), published as independent
 packages under the `@graficos` npm scope.
 
+g-* is **open source under the MIT license**, but it is built and maintained primarily for
+**personal use across Graficos sites** (graficos.net, the nuxt-comments docs and upcoming
+projects). It is not a general-purpose library with an outside support or stability
+commitment — the API evolves with those sites. See the playground's Introduction page for
+the full statement and credits.
+
 - **Standalone packages** — every component, block and template is its own package
   (`@graficos/g-button`, `@graficos/g-header`, `@graficos/g-page-layout`, ...) with its
   own version, stylesheet and README. Install only what you use.
@@ -145,18 +151,23 @@ pnpm dev          # http://localhost:5173
 ```
 
 The playground resolves workspace packages to their `src/` for hot reload, so it works
-before running a build. The sidebar groups packages like daisyUI's component docs:
-Foundations, Actions, Data display, Navigation, Layout, Templates. Every page shows the
-install command, import, live demo, examples, props table, notes and a link to the
-package README. Template demos render inside a fixed-height frame so the full-page
-layouts fit in the docs shell.
+before running a build. It opens on a **Home** page and an **Introduction** page covering
+what the library is, its personal-first open-source scope, how packages are grouped and a
+dedicated **Credits & inspiration** section for [daisyUI](https://daisyui.com/components/),
+[Zernonia's uispace](https://uispace.dev/) and [UI SDK](https://ui-sdk.dev/docs).
+
+The sidebar groups packages like daisyUI's component docs: Overview, Foundations, Actions,
+Data display, Navigation, Layout, Templates. Every component page shows the install
+command, import, live demo, examples, props table, notes and a link to the package README.
+Template demos render inside a fixed-height frame so the full-page layouts fit in the docs
+shell.
 
 ### Deployment
 
 The playground is deployed as a static-assets Cloudflare Worker named `graficos-ui`
-(`playground/wrangler.json`):
+(`playground/wrangler.json`) with the custom domain `ui.graficos.net`:
 
-- Live: https://graficos-ui.graficos-net.workers.dev
+- Live: https://ui.graficos.net
 - Deploy: `pnpm --dir playground run deploy` (builds the playground, then runs
   `wrangler deploy`; requires `wrangler login` or `CLOUDFLARE_API_TOKEN`)
 

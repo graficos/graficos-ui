@@ -10,7 +10,7 @@ const slugFromHash = () => window.location.hash.replace(/^#\/?/, '') || pages[0]
 const activeSlug = ref(typeof window === 'undefined' ? pages[0]!.slug : slugFromHash())
 const activePage = computed(() => pages.find((page) => page.slug === activeSlug.value) ?? pages[0]!)
 
-const groupOrder: ComponentGroup[] = ['Foundations', 'Actions', 'Data display', 'Navigation', 'Layout', 'Templates']
+const groupOrder: ComponentGroup[] = ['Overview', 'Foundations', 'Actions', 'Data display', 'Navigation', 'Layout', 'Templates']
 
 const groups = computed(() =>
   groupOrder
@@ -34,7 +34,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', syncHash))
 <template>
   <div class="pg-shell">
     <header class="pg-header">
-      <a class="pg-brand" href="#/g-theme" aria-label="graficos design system playground home">
+      <a class="pg-brand" href="#/home" aria-label="graficos design system playground home">
         <GLogo class="pg-brand__logo" />
         <span class="pg-brand__name">g-*</span>
       </a>
@@ -68,8 +68,9 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', syncHash))
         <p class="pg-sidebar__note">Grouped like daisyUI (Actions, Data display, Navigation, Layout) plus Foundations and Templates. Every package is published independently under the <code>@graficos</code> scope.</p>
       </aside>
 
-      <main class="pg-main">
-        <article class="pg-page">
+      <main class="pg-main" :class="{ 'pg-main--overview': activePage.kind === 'overview' }">
+        <component :is="activePage.custom" v-if="activePage.kind === 'overview'" />
+        <article v-else class="pg-page">
           <header class="pg-page__header">
             <p class="pg-eyebrow">{{ activePage.group }}</p>
             <h1 class="pg-title">{{ activePage.name }}</h1>

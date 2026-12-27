@@ -167,6 +167,10 @@ code {
   padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem) 4rem;
 }
 
+.pg-main--overview {
+  padding: 0;
+}
+
 .pg-page {
   max-width: 860px;
 }

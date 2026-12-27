@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Design system components for graficos.net and the nuxt-comments docs.",
   "license": "MIT",
-  "packageManager": "pnpm@9.12.0",
+  "packageManager": "pnpm@12.3.4",
   "engines": {
     "node": ">=20.0.0"
   },

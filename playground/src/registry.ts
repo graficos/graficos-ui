@@ -1,4 +1,6 @@
 import type { Component } from 'vue'
+import HomePage from './pages/HomePage.vue'
+import IntroductionPage from './pages/IntroductionPage.vue'
 import AvatarDemo from './demos/AvatarDemo.vue'
 import BreadcrumbDemo from './demos/BreadcrumbDemo.vue'
 import ButtonDemo from './demos/ButtonDemo.vue'
@@ -31,6 +33,7 @@ export interface Example {
 }
 
 export type ComponentGroup =
+  | 'Overview'
   | 'Foundations'
   | 'Actions'
   | 'Data display'
@@ -38,11 +41,15 @@ export type ComponentGroup =
   | 'Layout'
   | 'Templates'
 
-export interface Page {
+interface BasePage {
   slug: string
   name: string
   group: ComponentGroup
   description: string
+}
+
+export interface ComponentPage extends BasePage {
+  kind: 'component'
   install: string
   importCode: string
   demo: Component
@@ -51,12 +58,37 @@ export interface Page {
   notes?: string[]
 }
 
+export interface OverviewPage extends BasePage {
+  kind: 'overview'
+  custom: Component
+}
+
+export type Page = ComponentPage | OverviewPage
+
 const install = (pkg: string) => `pnpm add ${pkg} @graficos/g-theme`
 
 export const pages: Page[] = [
+  // Overview
+  {
+    slug: 'home',
+    name: 'Home',
+    group: 'Overview',
+    description: 'The graficos design system: open source, personal first.',
+    kind: 'overview',
+    custom: HomePage,
+  },
+  {
+    slug: 'introduction',
+    name: 'Introduction',
+    group: 'Overview',
+    description: 'What g-* is, how it is grouped and the ideas it is built on.',
+    kind: 'overview',
+    custom: IntroductionPage,
+  },
   // Foundations
   {
     slug: 'g-theme',
+    kind: 'component',
     name: 'g-theme',
     group: 'Foundations',
     description: 'Design tokens and base page styles shared by every package: the graficos.net palette, fonts and light/dark semantic colours.',
@@ -88,6 +120,7 @@ document.documentElement.classList.add('dark')`,
   // Actions
   {
     slug: 'g-button',
+    kind: 'component',
     name: 'g-button',
     group: 'Actions',
     description: 'Pill button in solid (primary) and dashed (secondary) variants. Renders a link when href is set.',
@@ -113,6 +146,7 @@ import { GButton } from '@graficos/g-button'`,
   },
   {
     slug: 'g-theme-switcher',
+    kind: 'component',
     name: 'g-theme-switcher',
     group: 'Actions',
     description: 'Light / system / dark toggle for dark headers and footers, with view-transition reveal and shared state.',
@@ -143,6 +177,7 @@ const { preference, resolved, setPreference } = useColorMode()`,
   // Data display
   {
     slug: 'g-avatar',
+    kind: 'component',
     name: 'g-avatar',
     group: 'Data display',
     description: 'Circular avatar with an image and a first-initial fallback.',
@@ -166,6 +201,7 @@ import { GAvatar } from '@graficos/g-avatar'`,
   },
   {
     slug: 'g-card',
+    kind: 'component',
     name: 'g-card',
     group: 'Data display',
     description: 'Bordered content surface used for article, collection and tag cards.',
@@ -188,6 +224,7 @@ import { GCard } from '@graficos/g-card'`,
   },
   {
     slug: 'g-dashed-box',
+    kind: 'component',
     name: 'g-dashed-box',
     group: 'Data display',
     description: 'Dashed orange panel used for the nuxt-comments hero, section cards and callouts.',
@@ -212,6 +249,7 @@ import { GDashedBox } from '@graficos/g-dashed-box'`,
   },
   {
     slug: 'g-logo',
+    kind: 'component',
     name: 'g-logo',
     group: 'Data display',
     description: 'The graficos.net wordmark as an inline SVG that inherits currentColor.',
@@ -232,6 +270,7 @@ import { GLogo } from '@graficos/g-logo'`,
   },
   {
     slug: 'g-tag',
+    kind: 'component',
     name: 'g-tag',
     group: 'Data display',
     description: 'Monospace outline tag for topics and a solid orange badge for collection categories.',
@@ -253,6 +292,7 @@ import { GTag } from '@graficos/g-tag'`,
   },
   {
     slug: 'g-time',
+    kind: 'component',
     name: 'g-time',
     group: 'Data display',
     description: 'Formatted long date (en-GB by default) inside a time element with a machine-readable datetime.',
@@ -276,6 +316,7 @@ import { GTime } from '@graficos/g-time'`,
   // Navigation
   {
     slug: 'g-breadcrumb',
+    kind: 'component',
     name: 'g-breadcrumb',
     group: 'Navigation',
     description: 'Monospace breadcrumb trail for content pages.',
@@ -302,6 +343,7 @@ import { GBreadcrumb } from '@graficos/g-breadcrumb'`,
   },
   {
     slug: 'g-external-link',
+    kind: 'component',
     name: 'g-external-link',
     group: 'Navigation',
     description: 'External link with safe rel attributes, optional open-in-new icon and automatic PDF marker.',
@@ -325,6 +367,7 @@ import { GExternalLink } from '@graficos/g-external-link'`,
   },
   {
     slug: 'g-header',
+    kind: 'component',
     name: 'g-header',
     group: 'Navigation',
     description: 'Site header block (navbar): brand logo, navigation links, actions slot and a full-screen mobile burger menu.',
@@ -377,6 +420,7 @@ const links = [
   // Layout
   {
     slug: 'g-footer',
+    kind: 'component',
     name: 'g-footer',
     group: 'Layout',
     description: 'Dark site footer block in compact (docs) and full (graficos.net) variants, with link rows or titled groups and slots.',
@@ -427,6 +471,7 @@ import { GFooter } from '@graficos/g-footer'`,
   },
   {
     slug: 'g-hero',
+    kind: 'component',
     name: 'g-hero',
     group: 'Layout',
     description: 'Landing hero block: dashed title panel, top pattern strip, description, actions and visual slots.',
@@ -465,6 +510,7 @@ import { GHero } from '@graficos/g-hero'`,
   },
   {
     slug: 'g-pattern-edges',
+    kind: 'component',
     name: 'g-pattern-edges',
     group: 'Layout',
     description: 'Hatched diagonal-stripe frame edges from the graficos.net hero panels.',
@@ -493,6 +539,7 @@ import { GPatternEdges } from '@graficos/g-pattern-edges'`,
   },
   {
     slug: 'g-section-title',
+    kind: 'component',
     name: 'g-section-title',
     group: 'Layout',
     description: 'Dashed section title block with optional subtitle and hatched pattern footer.',
@@ -527,6 +574,7 @@ import { GSectionTitle } from '@graficos/g-section-title'`,
   // Templates
   {
     slug: 'g-docs-layout',
+    kind: 'component',
     name: 'g-docs-layout',
     group: 'Templates',
     description: 'Documentation layout template: collapsible sidebar, article column, optional aside (TOC) and mobile drawer.',
@@ -571,6 +619,7 @@ import { GDocsLayout } from '@graficos/g-docs-layout'`,
   },
   {
     slug: 'g-page-layout',
+    kind: 'component',
     name: 'g-page-layout',
     group: 'Templates',
     description: 'Page layout template: header, contained or full-width main, and footer slots in a full-height flex column.',
