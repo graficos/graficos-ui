@@ -1,6 +1,6 @@
 {
   "name": "@graficos/g-theme-switcher",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Light, system and dark theme switcher with view transitions.",
   "license": "MIT",
   "type": "module",

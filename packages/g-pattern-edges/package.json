@@ -1,6 +1,6 @@
 {
   "name": "@graficos/g-pattern-edges",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Hatched diagonal-stripe frame edges.",
   "license": "MIT",
   "type": "module",
