@@ -1,5 +1,12 @@
 # @graficos/g-section-title
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [cb7e379]
+  - @graficos/g-dashed-box@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes

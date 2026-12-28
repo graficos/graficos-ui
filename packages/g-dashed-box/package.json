@@ -1,6 +1,6 @@
 {
   "name": "@graficos/g-dashed-box",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Dashed orange panel for hero and callout surfaces.",
   "license": "MIT",
   "type": "module",

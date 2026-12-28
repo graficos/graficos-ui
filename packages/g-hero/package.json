@@ -1,6 +1,6 @@
 {
   "name": "@graficos/g-hero",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Landing hero block with dashed title panel, pattern strip, actions and visual slots.",
   "license": "MIT",
   "type": "module",
