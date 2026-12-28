@@ -1,5 +1,11 @@
 # @graficos/g-button
 
+## 0.2.2
+
+### Patch Changes
+
+- f7460ca: Keep the dashed variant's border radius in line with the solid button (`--g-radius`).
+
 ## 0.2.1
 
 ### Patch Changes
