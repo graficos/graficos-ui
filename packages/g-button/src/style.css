@@ -58,7 +58,6 @@
 
   .g-button--dashed {
     border: 1px dashed var(--g-accent);
-    border-radius: 0;
     background-color: color-mix(in oklab, var(--g-accent) 10%, transparent);
     color: var(--g-text);
   }
