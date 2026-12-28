@@ -82,27 +82,33 @@ Grouping follows daisyUI's component docs: **Actions**, **Data display**, **Navi
 | `topics/content-list.vue` | **Compose later** → `g-time` + `g-tag` + `g-external-link` | — |
 | `pages/*`, `app.vue`, `error.vue` | **Keep** | Site pages; migrate component usage inside them. |
 
-## nuxt-comments docs scan
+## nuxt-comments docs scan (migrated)
 
-| Component / CSS | Decision | Notes |
+The docs site is on Docus (Nuxt Content + Nuxt UI). The graficos chrome and landing page
+now use the public `@graficos/g-*` packages; Docus keeps content, search, navigation, TOC
+and prose.
+
+| Component / CSS | Result | Notes |
 | --- | --- | --- |
-| `app/app.css` palette + font variables | **Replace** → `g-theme/tokens.css` | Keep Nuxt UI `--ui-*` semantic mapping and docs layout rules in the docs app. |
-| `app/app.css` `.pattern-edges` | **Replace** → `g-pattern-edges` | Landing top strip uses single `top` side. |
-| `app/app.css` `.dashed-box` | **Replace** → `g-dashed-box` | Hero box and landing section cards. |
-| Landing hero in `pages/index.vue` | **Replace** → `g-hero` + `g-button` + `g-dashed-box` | Hero eyebrow, title panel, description, CTAs and right visual slot. |
-| Landing CTA classes in `pages/index.vue` | **Replace** → `g-button` | Solid orange and dashed variants. |
-| Section cards grid in `pages/index.vue` | **Compose later** | Grid of `GDashedBox as="a"` links; keep page data mapping. |
-| `components/GraficosLogo.vue` | **Replace** → `g-logo` | `BrandLogo` keeps the NuxtLink + `nuxt-comments` wordmark wrapper. |
-| `components/ThemeToggle.vue` | **Replace header variant** → `g-theme-switcher` | Sidebar toggle sits on a light surface; add a light-surface variant (or keep two-state local toggle) before deleting it. |
-| `components/AppFooter.vue` | **Replace** → `g-footer` (compact) | Pass name/tagline/links (links are anchors; decide NuxtLink strategy). |
-| `components/BrandLogo.vue`, `AppHeader.vue`, `AppHeaderBody.vue`, `AppHeaderLeft.vue` | **Keep** | Docus/Nuxt UI header shell and navigation. |
-| `components/DocsAsideLeftTop.vue`, `DocsAsideLeftBody.vue` | **Compose later** → `g-docs-layout` | Docus `UPage`/`UPageAside` slots currently own the layout; template slots mirror `brand`, `sidebar-top`, `sidebar`, `sidebar-footer`, `mobile-actions`, default, `aside`. |
-| docs layout CSS in `app/app.css` (`.docs-layout`, `.docs-aside`, mobile header, sidebar collapse/expand, `html.docs-sidebar-collapsed`) | **Replace when moving off Docus** → `g-docs-layout` | Template provides the 268px sticky sidebar, 1172px content grid, 1280px aside, mobile drawer and desktop collapse/expand. |
-| `components/DocsPageHeaderLinks.vue` | **Keep** | Docus-specific copy/raw/open-in actions. |
-| `components/HeaderSearchButton.vue` | **Keep** | Docus content search trigger; pass into `sidebar-top` / `mobile-actions` slots when adopting `g-docs-layout`. |
-| `components/home/comments-demo/*` | **Keep** | Product demo with its own always-dark illustration palette; not design-system primitives (may reuse `g-avatar` later). |
-| `app/app.css` search, `.nc-prose`, Nuxt UI token overrides | **Keep** | Docus shell, search and article prose; candidate `g-prose` later. |
-| `app/layouts/docs.vue`, `app/pages/**`, `content/docs/**` | **Keep** | Docs pages/content. |
+| `app/app.css` palette + font variables | **Migrated** → `g-theme/tokens.css` | Palette/font aliases, `--g-*` semantic tokens mapped to `--ui-*`, landing fill/pattern hooks via CSS custom properties. |
+| `app/app.css` `.pattern-edges` | **Replaced** → `g-pattern-edges` (via `GHero`) | `--g-pattern-edges-attachment: scroll` matches the landing strip. |
+| `app/app.css` `.dashed-box` | **Replaced** → `g-dashed-box` | `--g-dashed-box-bg(-dark)` gives the docs 10%/35% tint. |
+| Landing hero in `pages/index.vue` | **Replaced** → `GHero` + `GButton` + `CommentsDemo` | Eyebrow/title/description props, `actions` and `visual` slots. |
+| Landing CTAs | **Replaced** → `GButton` | Solid + dashed, `NuxtLink` adapter for client-side routing. |
+| Section cards grid | **Composed** → `GDashedBox :as="NuxtLink"` | `as` accepts a component; grid/data stay in the page. |
+| `components/GraficosLogo.vue` | **Replaced** → `g-logo` | Deleted; `BrandLogo` keeps the NuxtLink + `nuxt-comments` wordmark wrapper. |
+| `components/ThemeToggle.vue` | **Header replaced** → `g-theme-switcher` | Header uses controlled `GThemeSwitcher` bound to Nuxt UI's color-mode `preference`; compact two-state `ThemeToggle` stays for the docs sidebar footer. |
+| `components/AppFooter.vue` | **Replaced** → `g-footer` (compact) | Wrapper passes name/tagline/links with `NuxtLink`. |
+| `components/AppHeader.vue` | **Kept (landing)** | `UHeader` shell remains for Docus/Nuxt UI search + navigation; the docs mobile header/drawer moved to `GDocsLayout`. |
+| `components/AppHeaderBody.vue` | **Kept** | Docus content navigation, placed in `GDocsLayout` sidebar slot and the landing header menu. |
+| `components/AppHeaderLeft.vue` | **Deleted** | Unused override. |
+| `components/DocsAsideLeftTop.vue`, `DocsAsideLeftBody.vue` | **Replaced** → `GDocsLayout` slots | Deleted; layout passes brand, search, nav, GitHub + ThemeToggle and mobile search. |
+| docs layout CSS in `app/app.css` | **Replaced** → `g-docs-layout` | `GDocsLayout` provides the sidebar, 900px/1172px content grid, aside, mobile header/drawer and collapse/expand. Docus nav/TOC overrides stay in the site CSS. |
+| `components/DocsPageHeaderLinks.vue` | **Kept** | Docus-specific copy/raw/open-in actions (Nuxt UI menu). |
+| `components/HeaderSearchButton.vue` | **Kept** | Docus content search trigger in header, sidebar and `mobile-actions`. |
+| `components/home/comments-demo/*` | **Kept** | Always-dark product illustration with its own palette; not DS primitives. |
+| `app/app.css` search, `.nc-prose`, Nuxt UI token overrides | **Kept** | Docus shell, search and article prose; candidate `g-prose` later. |
+| `app/layouts/docs.vue`, `app/pages/**`, `content/docs/**` | **Kept** | Docs pages/content; layout now wraps `GDocsLayout` and provides TOC data. |
 
 ## Follow-up candidates (Phase 2+)
 
@@ -121,22 +127,22 @@ core:
 
 ## Gaps and API notes to settle during migration
 
-- **Links and routing**: `GButton`, `GTag`, `GBreadcrumb`, `GHeader`, `GFooter` render
-  plain `<a>` for `href` (no NuxtLink dependency). For client-side navigation in Nuxt
-  either pass `href` (full navigation) or add a NuxtLink adapter/wrapper. `GHeader`
+- **Links and routing** (resolved): `GButton`, `GTag`, `GBreadcrumb`, `GHeader`, `GFooter`
+  accept a `linkComponent` adapter and pass `href`; `GCard` and `GDashedBox` accept
+  components in `as`. Both sites pass `NuxtLink` for client-side routing. `GHeader`
   links take a manual `active` flag instead of reading the router.
 - **Header actions duplication**: `GHeader` renders its `actions` slot in the desktop bar
   and in the mobile menu. `GThemeSwitcher` stays in sync because it shares module state;
   avoid actions with duplicate DOM ids or expensive side effects.
 - **Footer full variant**: the graficos.net footer's sticker image and social icons live in
   the `media` and `actions` slots; the dashed triangle is decoration, not built in.
-- **Theme switcher surface**: `GThemeSwitcher` is styled for dark bars (header/footer in
-  both modes). The docs sidebar toggle on a light surface still needs a variant.
-- **Docs layout vs Docus**: `nuxt-comments` docs currently composes Docus `UPage`
-  components. Adopt `GDocsLayout` when moving off Docus overrides (or when bootstrapping
-  the new project's docs); until then keep the Docus overrides in `app.css`. Default
-  anchor styling inside the sidebar is basic and does not replace Docus navigation
-  groups/search.
+- **Theme switcher surface** (resolved for the docs): `GThemeSwitcher` is controlled via
+  `preference` + `update:preference` in the nuxt-comments landing header (bound to
+  Nuxt UI's color-mode state); the compact light-surface sidebar toggle stays in the docs
+  app. A light-surface variant of `GThemeSwitcher` remains a follow-up candidate.
+- **Docs layout vs Docus** (resolved): `nuxt-comments` docs now uses `GDocsLayout` with
+  Docus's content navigation, TOC and search in its slots. Docus nav/TOC overrides stay
+  in the docs `app.css`.
 - **Link colour tokens**: `--g-link` is lush-aqua in light and often-orange in dark (the
   docs style). graficos.net's base link rule is lush-aqua in light and perfect-white with
   orange decoration in dark; reconcile in `g-theme` or keep site link overrides during
@@ -144,26 +150,21 @@ core:
 - **Container width**: `GPageLayout` contained main uses `max-width: 80rem` with fluid
   padding; graficos.net's Tailwind container has per-breakpoint widths. Compare on a real
   page and adjust tokens/classes if spacing differs.
-- **Tailwind interplay**: component CSS is unlayered with single-class specificity and
-  relies on custom properties, so it coexists with Tailwind v4; utility overrides may need
-  `!` or custom properties where the site currently relies on cascade order. Verify on the
-  first page migrated (newsletter signup or landing hero).
+- **Tailwind interplay** (resolved): component CSS is in `@layer components` and tokens
+  are unlayered, so Tailwind utilities override component defaults. Unlayered site CSS
+  still wins over utilities where Docus markup needs forcing (nav/TOC rhythm).
 - **Breadcrumb JSON-LD** stays in the site (`useJsonLd`); the component only renders the
   visible trail.
 
-## Suggested migration order
+## Migration status
 
-1. **graficos.net**: adopt `g-theme` tokens → replace leaf primitives (`GLogo`,
-   `GTime`, `GExternalLink`, `GPatternEdges`, `GThemeSwitcher`, `GButton`, `GDashedBox`,
-   `GSectionTitle`, `GBreadcrumb`) → swap header/footer/layout (`GHeader` with custom
-   `user-menu` in `actions`, `GFooter variant="full"`, `GPageLayout`) → move `.card`
-   usages to `GCard` → compose article/collection/topic cards → remove duplicated CSS from
-   `main.css`, `_theme-transition.css`, `_components.css`, `default-layout.vue`,
-   `the-footer.vue`, `head-nav.vue`, `burger-menu.vue`, `TheTitle`.
-2. **nuxt-comments docs**: swap palette import and `GraficosLogo` → landing hero to
-   `GHero` + `GButton`, landing cards to `GDashedBox`, `GThemeSwitcher` header variant,
-   `GFooter` compact → plan Docus → `GDocsLayout` move (sidebar/search/theme slots) →
-   delete `.pattern-edges`, `.dashed-box`, `ThemeToggle`, `AppFooter` duplicates.
-3. **New project**: start directly from `@graficos/g-*` packages, composing
+1. **graficos.net** — migrated in `graficos.net` commit `4fa0f8b` (all local UI components
+   replaced by `@graficos/g-*`; 49/54 screenshots pixel-identical, remainder explained).
+2. **nuxt-comments docs** — migrated: `g-theme` tokens, `GLogo`, `GFooter` compact,
+   `GHero` + `GButton` + `GDashedBox` landing, `GDocsLayout` shell, controlled
+   `GThemeSwitcher` in the landing header. Docs pages are pixel-identical across
+   light/dark/tablet/mobile; intentional differences are the landing header's 3-mode
+   switcher and the `GDocsLayout` mobile drawer (brand/search/footer included).
+3. **New project** — start directly from `@graficos/g-*` packages, composing
    `GPageLayout` + `GHeader` + `GHero`/`GSectionTitle` + `GFooter` (or `GDocsLayout` for
    docs).
