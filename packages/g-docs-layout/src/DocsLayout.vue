@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
     <div v-if="collapsed" class="g-docs-layout__expand">
       <button
         type="button"
-        class="g-docs-layout__icon-btn"
+        class="g-docs-layout__icon-btn g-docs-layout__menu-btn"
         aria-label="Open sidebar"
         :aria-expanded="!collapsed"
         @click="collapsed = false"
@@ -151,6 +151,7 @@ onBeforeUnmount(() => {
           <path d="M9 3v18" />
         </svg>
       </button>
+      <slot name="mobile-actions" />
     </div>
 
     <main class="g-docs-layout__main">

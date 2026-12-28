@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
+
 defineOptions({ name: 'GDashedBox' })
 
 withDefaults(
   defineProps<{
-    as?: string
+    as?: string | Component
   }>(),
   {
     as: 'div',

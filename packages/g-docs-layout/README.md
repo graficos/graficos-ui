@@ -62,7 +62,7 @@ import { GDocsLayout } from '@graficos/g-docs-layout'
 | `sidebar-top` | Extra sidebar header content such as a search field. |
 | `sidebar` | Navigation content. Plain anchors inside get default link/active styles. |
 | `sidebar-footer` | Pinned to the bottom of the sidebar. |
-| `mobile-actions` | Icons shown in the mobile top bar before the built-in menu button. |
+| `mobile-actions` | Icons shown in the mobile top bar before the built-in menu button, and in the collapsed sidebar tray. |
 | `default` | Article content. |
 | `aside` | Right column (table of contents). Shown only at 1280px and wider. |
 
@@ -73,13 +73,16 @@ import { GDocsLayout } from '@graficos/g-docs-layout'
 - Below 768px the sidebar is an off-canvas drawer opened from the mobile header; it closes
   on backdrop click, Escape, the close button, or clicking a sidebar link.
 - Body scroll is locked while the mobile drawer is open.
-- The content column is capped at `1172px` and centered; with an `aside`, the grid is
-  `minmax(0, 1fr) 268px` at 1280px+.
+- The content column is capped at `900px` between 768px and 1279px and `1172px` at
+  1280px+; with an `aside`, the grid is `minmax(0, 1fr) 268px` at 1280px+. The article
+  has `1rem` side padding below 768px, `1.5rem` at 768px+ and `2rem` at 1280px+;
+  vertical spacing is left to the article content.
+- Below 768px the `aside` renders above the article (like the TOC bar on the
+  nuxt-comments docs).
 
 ## Notes
 
-The nuxt-comments docs currently renders inside Docus (`UPage`, `UPageAside`, ...); adopt
-this template when moving off Docus overrides, or compose the same slots with your own
-navigation/search components.
+The nuxt-comments docs uses this template with Docus's content navigation, table of
+contents and search controls in its slots.
 
 The source is in `packages/g-docs-layout` in the [graficos-ui repo](https://github.com/graficos/graficos-ui).

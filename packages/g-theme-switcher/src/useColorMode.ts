@@ -104,8 +104,8 @@ function setPreference(mode: ColorMode) {
     })
 }
 
-export function useColorMode() {
-  if (typeof window !== 'undefined') {
+export function useColorMode(options: { init?: boolean } = {}) {
+  if (options.init !== false && typeof window !== 'undefined') {
     if (getCurrentInstance()) onMounted(init)
     else init()
   }

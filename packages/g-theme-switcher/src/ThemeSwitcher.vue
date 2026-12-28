@@ -4,6 +4,14 @@ import { useColorMode, type ColorMode } from './useColorMode'
 
 defineOptions({ name: 'GThemeSwitcher' })
 
+const props = defineProps<{
+  preference?: ColorMode
+}>()
+
+const emit = defineEmits<{
+  'update:preference': [mode: ColorMode]
+}>()
+
 const modes: ColorMode[] = ['dark', 'light', 'system']
 
 const labels: Record<ColorMode, string> = {
@@ -12,9 +20,16 @@ const labels: Record<ColorMode, string> = {
   system: 'Switch to system mode',
 }
 
-const { preference, setPreference } = useColorMode()
+// Controlled when a preference is passed (for example a host app's color-mode store).
+const internal = useColorMode({ init: props.preference === undefined })
+const current = computed<ColorMode>(() => props.preference ?? internal.preference.value)
 
-const activeIndex = computed(() => modes.indexOf(preference.value))
+function select(mode: ColorMode) {
+  if (props.preference !== undefined) emit('update:preference', mode)
+  else internal.setPreference(mode)
+}
+
+const activeIndex = computed(() => modes.indexOf(current.value))
 </script>
 
 <template>
@@ -29,11 +44,11 @@ const activeIndex = computed(() => modes.indexOf(preference.value))
       :key="mode"
       type="button"
       class="g-theme-switcher__button"
-      :class="{ 'g-theme-switcher__button--active': preference === mode }"
-      :aria-pressed="preference === mode"
-      :aria-label="preference === mode ? `Mode ${mode}` : labels[mode]"
-      :title="preference === mode ? `Mode ${mode}` : labels[mode]"
-      @click="setPreference(mode)"
+      :class="{ 'g-theme-switcher__button--active': current === mode }"
+      :aria-pressed="current === mode"
+      :aria-label="current === mode ? `Mode ${mode}` : labels[mode]"
+      :title="current === mode ? `Mode ${mode}` : labels[mode]"
+      @click="select(mode)"
     >
       <svg
         v-if="mode === 'light'"
@@ -44,7 +59,7 @@ const activeIndex = computed(() => modes.indexOf(preference.value))
         aria-hidden="true"
       >
         <path
-          v-if="preference === 'light'"
+          v-if="current === 'light'"
           d="M12 5.423q-.213 0-.357-.144t-.143-.356V2.539q0-.213.144-.357t.357-.144t.356.144t.143.356v2.385q0 .213-.144.356t-.357.144m4.643 1.935q-.14-.14-.13-.342q.01-.2.15-.366l1.65-1.694q.15-.166.359-.166t.377.17q.156.156.156.35t-.16.354L17.35 7.358q-.16.16-.354.16t-.354-.16m2.435 5.142q-.213 0-.356-.144t-.144-.357t.144-.356t.356-.143h2.385q.212 0 .356.144t.143.357t-.143.356t-.357.143zm-7.078 9.462q-.212 0-.356-.144t-.143-.357v-2.365q0-.212.144-.356t.357-.144t.356.144t.143.356v2.366q0 .212-.144.356t-.357.143M6.67 7.359l-1.713-1.67q-.166-.149-.166-.36t.166-.372q.16-.14.366-.14t.341.14L7.378 6.67q.14.134.14.341t-.136.348q-.15.14-.348.14t-.364-.14m11.662 11.686l-1.67-1.694q-.14-.165-.15-.366t.128-.342t.34-.14t.371.16l1.694 1.669q.146.14.143.344t-.149.37q-.16.164-.366.164t-.341-.165M2.539 12.5q-.213 0-.357-.144t-.143-.357t.143-.356t.357-.143h2.384q.213 0 .356.144t.144.357t-.144.356t-.356.143zm2.436 6.544q-.14-.16-.15-.363t.13-.344l1.676-1.675q.16-.16.35-.16t.358.155q.165.17.165.371t-.165.366l-1.65 1.65q-.166.166-.373.166t-.341-.166M12.005 17q-2.082 0-3.544-1.457T7 12.005T8.457 8.46T11.995 7t3.544 1.457T17 11.995t-1.457 3.544T12.005 17"
         />
         <path
@@ -61,7 +76,7 @@ const activeIndex = computed(() => modes.indexOf(preference.value))
         aria-hidden="true"
       >
         <path
-          v-if="preference === 'dark'"
+          v-if="current === 'dark'"
           d="M12.058 20q-3.334 0-5.667-2.333T4.058 12q0-3.039 1.98-5.27t4.904-2.634q.081 0 .159.006t.153.017q-.506.706-.801 1.57T10.158 7.5q0 2.667 1.866 4.533t4.534 1.867q.951 0 1.813-.295t1.548-.801q.012.075.017.153t.006.159q-.384 2.923-2.615 4.903T12.057 20"
         />
         <path

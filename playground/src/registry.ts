@@ -167,10 +167,27 @@ import { GThemeSwitcher, useColorMode } from '@graficos/g-theme-switcher'`,
 
 const { preference, resolved, setPreference } = useColorMode()`,
       },
+      {
+        title: 'Controlled (host color mode)',
+        code: `<script setup lang="ts">
+const colorMode = useColorMode()
+</script>
+
+<template>
+  <GThemeSwitcher
+    :preference="colorMode.preference"
+    @update:preference="colorMode.preference = $event"
+  />
+</template>`,
+      },
+    ],
+    props: [
+      { name: 'preference', type: "'light' | 'dark' | 'system'", description: 'Controlled mode. Omit to use the built-in state; controlled switchers emit update:preference.' },
     ],
     notes: [
       'Toggles the dark class on <html> and persists the choice in localStorage under g-color-mode.',
       'All switcher instances share state. In SSR apps set the initial dark class with an inline script to avoid a light flash.',
+      'Pass preference + update:preference to bind it to a host color-mode store (as the nuxt-comments docs does with @nuxtjs/color-mode).',
     ],
   },
 
@@ -244,7 +261,10 @@ import { GDashedBox } from '@graficos/g-dashed-box'`,
       },
     ],
     props: [
-      { name: 'as', type: 'string', default: "'div'", description: 'Element or component rendered as the box root.' },
+      { name: 'as', type: 'string | Component', default: "'div'", description: 'Element or component rendered as the box root (e.g. NuxtLink); pass its target as an attribute.' },
+    ],
+    notes: [
+      'Override the fill with --g-dashed-box-bg and --g-dashed-box-bg-dark (defaults: 14% light, 50% dark).',
     ],
   },
   {
@@ -535,7 +555,10 @@ import { GPatternEdges } from '@graficos/g-pattern-edges'`,
       { name: 'thickness', type: 'string', default: "'12px'", description: 'Width/height of each edge bar.' },
       { name: 'sides', type: "('top' | 'right' | 'bottom' | 'left')[]", default: 'all four', description: 'Edges to render.' },
     ],
-    notes: ['The component is absolutely positioned; give its parent position: relative. It is aria-hidden and ignores pointer events.'],
+    notes: [
+      'The component is absolutely positioned; give its parent position: relative. It is aria-hidden and ignores pointer events.',
+      'Edges use background-attachment: fixed; set --g-pattern-edges-attachment: scroll to anchor the stripes to the element.',
+    ],
   },
   {
     slug: 'g-section-title',
@@ -611,10 +634,11 @@ import { GDocsLayout } from '@graficos/g-docs-layout'`,
       },
     ],
     notes: [
-      'Slots: brand, sidebar-top, sidebar, sidebar-footer, mobile-actions, default (article) and aside (TOC).',
+      'Slots: brand, sidebar-top, sidebar, sidebar-footer, mobile-actions (mobile header and collapsed tray), default (article) and aside (TOC).',
       'Desktop collapse button hides the sidebar and shows a floating expand button; Escape expands it.',
       'Below 768px the sidebar becomes a drawer opened from the sticky mobile header; closes on backdrop, Escape, close button or link click.',
-      'Content is capped at 1172px; with an aside the grid is minmax(0, 1fr) 268px at 1280px+.',
+      'Content is capped at 900px (768-1279px) and 1172px (1280px+); with an aside the grid is minmax(0, 1fr) 268px at 1280px+. Below 768px the aside renders above the article.',
+      'The nuxt-comments docs uses this template with Docus content navigation, TOC and search in the slots.',
     ],
   },
   {

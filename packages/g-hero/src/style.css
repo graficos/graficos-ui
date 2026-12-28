@@ -38,6 +38,7 @@
     margin: 0 0 1rem;
     font-family: var(--g-font-mono);
     font-size: 0.75rem;
+    line-height: 1rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--g-link);
@@ -46,10 +47,10 @@
   .g-hero__title {
     margin: 0;
     font-family: var(--g-font-display);
-    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-size: 2.25rem;
     font-style: italic;
     font-weight: 900;
-    line-height: 1.1;
+    line-height: 1.25;
     color: var(--g-text);
   }
 
@@ -59,8 +60,12 @@
     padding-inline: 0.5rem;
     font-family: var(--g-font-mono);
     font-size: 0.875rem;
-    line-height: 1.7;
-    color: var(--g-text-muted);
+    line-height: 1.625;
+    color: var(--g-color-blue-graphite);
+  }
+
+  .dark .g-hero__description {
+    color: color-mix(in oklab, var(--g-color-perfect-white) 80%, transparent);
   }
 
   .g-hero__actions {
@@ -81,6 +86,10 @@
       padding: 2rem 2.5rem;
     }
 
+    .g-hero__title {
+      font-size: 3rem;
+    }
+
     .g-hero__description {
       font-size: 1rem;
     }
@@ -96,8 +105,18 @@
       text-align: left;
     }
 
+    .g-hero__description {
+      padding-inline: 0;
+    }
+
     .g-hero__actions {
       justify-content: flex-start;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .g-hero__title {
+      font-size: 3.75rem;
     }
   }
 }

@@ -63,7 +63,7 @@ describe('GCard / GDashedBox', () => {
     expect(section.element.tagName).toBe('SECTION')
   })
 
-  it('renders a dashed box as a link when asked', () => {
+  it('renders a dashed box as a link or a component when asked', () => {
     const wrapper = mount(GDashedBox, {
       props: { as: 'a' },
       attrs: { href: '/docs' },
@@ -71,6 +71,17 @@ describe('GCard / GDashedBox', () => {
     })
     const anchor = wrapper.get('a.g-dashed-box')
     expect(anchor.attributes('href')).toBe('/docs')
+
+    const StubLink = defineComponent({
+      props: { to: { type: String, default: '' } },
+      setup: (props, { slots }) => () => h('a', { class: 'stub-link', href: props.to }, slots.default?.()),
+    })
+    const card = mount(GDashedBox, {
+      props: { as: StubLink },
+      attrs: { to: '/docs/api' },
+      slots: { default: 'API' },
+    })
+    expect(card.get('a.stub-link.g-dashed-box').attributes('href')).toBe('/docs/api')
   })
 })
 
@@ -226,6 +237,23 @@ describe('GThemeSwitcher', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(false)
     expect(window.localStorage.getItem('g-color-mode')).toBe('light')
 
+    wrapper.unmount()
+  })
+
+  it('can be controlled with a preference prop', async () => {
+    window.localStorage.clear()
+    document.documentElement.classList.remove('dark')
+
+    const wrapper = mount(GThemeSwitcher, { props: { preference: 'light' } })
+    await flushPromises()
+
+    expect(wrapper.get('button[aria-label="Mode light"]').attributes('aria-pressed')).toBe('true')
+    await wrapper.get('button[title="Switch to dark mode"]').trigger('click')
+
+    expect(wrapper.emitted('update:preference')).toEqual([['dark']])
+    expect(wrapper.get('button[aria-label="Mode light"]').attributes('aria-pressed')).toBe('true')
+    expect(window.localStorage.getItem('g-color-mode')).toBeNull()
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
     wrapper.unmount()
   })
 })
@@ -439,6 +467,22 @@ describe('GDocsLayout', () => {
 
     await wrapper.get('.g-docs-layout__expand button').trigger('click')
     expect(wrapper.get('.g-docs-layout').classes()).not.toContain('g-docs-layout--collapsed')
+    wrapper.unmount()
+  })
+
+  it('renders mobile-actions in the mobile header and the collapsed tray', async () => {
+    const wrapper = mount(GDocsLayout, {
+      slots: {
+        brand: 'Docs',
+        'mobile-actions': '<button class="mobile-search">Search</button>',
+      },
+    })
+    expect(wrapper.findAll('.mobile-search')).toHaveLength(1)
+    expect(wrapper.find('.g-docs-layout__mobile-header .mobile-search').exists()).toBe(true)
+
+    await wrapper.get('.g-docs-layout__collapse-btn').trigger('click')
+    expect(wrapper.findAll('.mobile-search')).toHaveLength(2)
+    expect(wrapper.find('.g-docs-layout__expand .mobile-search').exists()).toBe(true)
     wrapper.unmount()
   })
 

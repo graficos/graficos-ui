@@ -26,6 +26,33 @@ import { GThemeSwitcher } from '@graficos/g-theme-switcher'
 
 Every instance shares the same state, so a header and a footer switcher stay in sync.
 
+### Controlled preference
+
+Pass `preference` and listen to `update:preference` to bind the switcher to a host
+color-mode store (for example `@nuxtjs/color-mode` in a Nuxt UI/Docus app). Controlled
+switchers do not read or write `g-color-mode` and leave the `dark` class to the host.
+
+```vue
+<script setup lang="ts">
+const colorMode = useColorMode()
+</script>
+
+<template>
+  <GThemeSwitcher
+    :preference="colorMode.preference"
+    @update:preference="colorMode.preference = $event"
+  />
+</template>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `preference` | `'light' \| 'dark' \| 'system'` | — | Optional controlled mode. Omit for the built-in state. |
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `update:preference` | `'light' \| 'dark' \| 'system'` | Fired when a mode button is clicked in controlled mode. |
+
 ## Composable
 
 ```ts
@@ -39,6 +66,9 @@ const { preference, resolved, setPreference } = useColorMode()
 | `preference` | `Readonly<Ref<'light' \| 'dark' \| 'system'>>` | Stored choice, defaults to `system`. |
 | `resolved` | `Readonly<Ref<'light' \| 'dark'>>` | Effective mode after resolving `system`. |
 | `setPreference(mode)` | `(mode: ColorMode) => void` | Updates the choice, storage and `<html>` class. |
+
+Pass `useColorMode({ init: false })` to read the shared state without initialising storage or
+applying the `dark` class (used by controlled switchers).
 
 ## SSR
 

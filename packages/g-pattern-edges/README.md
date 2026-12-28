@@ -37,6 +37,8 @@ The component is absolutely positioned, so give its parent `position: relative`.
 | `thickness` | `string` | `'12px'` | Width/height of each edge bar. |
 | `sides` | `('top' \| 'right' \| 'bottom' \| 'left')[]` | all four | Edges to render. |
 
-The root element is `aria-hidden` and `pointer-events: none`.
+The root element is `aria-hidden` and `pointer-events: none`. Edges use
+`background-attachment: fixed` by default; set `--g-pattern-edges-attachment: scroll` to
+anchor the stripes to the element instead (as on the nuxt-comments landing page).
 
 The source is in `packages/g-pattern-edges` in the [graficos-ui repo](https://github.com/graficos/graficos-ui).

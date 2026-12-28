@@ -28,12 +28,18 @@ import { GDashedBox } from '@graficos/g-dashed-box'
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `as` | `string` | `'div'` | Element or component rendered as the box root. |
+| `as` | `string \| Component` | `'div'` | Element or component rendered as the box root (for example `NuxtLink`; pass its target as an attribute). |
 
 ## Slots
 
 | Slot | Description |
 | --- | --- |
 | `default` | Box content. |
+
+## Theming
+
+Override the fill with `--g-dashed-box-bg` (light) and `--g-dashed-box-bg-dark` (dark),
+for example to use a lighter tint on a landing page. The defaults match graficos.net's
+section titles (14% light, 50% dark).
 
 The source is in `packages/g-dashed-box` in the [graficos-ui repo](https://github.com/graficos/graficos-ui).
