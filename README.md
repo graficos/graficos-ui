@@ -1,42 +1,16 @@
 # graficos.net design system (`g-*`)
 
 Vue 3 components, blocks, templates and design tokens shared by
-[graficos.net](https://graficos.net) and the
-[nuxt-comments docs](https://nuxt-comments.graficos.net), published as independent
+[graficos.net](https://graficos.net), the
+[nuxt-comments docs](https://nuxt-comments.graficos.net) and
+[ShipTarget](https://shiptarget.graficos.net), published as independent
 packages under the `@graficos` npm scope.
 
-g-* is **open source under the MIT license**, but it is built and maintained primarily for
-**personal use across graficos.net sites** (graficos.net, the nuxt-comments docs and upcoming
-projects). It is not a general-purpose library with an outside support or stability
-commitment — the API evolves with those sites. See the playground's Introduction page for
-the full statement and credits.
-
-- **Standalone packages** — every component, block and template is its own package
-  (`@graficos/g-button`, `@graficos/g-header`, `@graficos/g-page-layout`, ...) with its
-  own version, stylesheet and README. Install only what you use.
-- **Atoms, blocks and templates** — not just primitives: the header, footer, hero,
-  section title, page layout and docs layout from both sites are packages too. Blocks
-  depend on atoms (for example `g-header` uses `g-logo`), bundle the atom CSS into their
-  own `style.css` and keep atom JS imports external, so one install gives one working
-  block.
-- **Grouped like daisyUI** — the playground mirrors daisyUI's component docs categories
-  (`Actions`, `Data display`, `Navigation`, `Layout`) and adds `Foundations` (theme) and
-  `Templates` (page/docs layouts). Empty daisyUI groups (`Feedback`, `Data input`,
-  `Mockup`) are left out until we have components for them.
-- **One framework** — Vue 3 + TypeScript, no cross-framework runtime.
-- **Design tokens, not a framework lock-in** — `@graficos/g-theme` exposes the
-  graficos.net palette, fonts and semantic colours as CSS custom properties; component
-  styles are plain CSS, so they work with or without Tailwind.
-- **Playground instead of Storybook** — `playground/` is a small Vite app that renders
-  each package's demo, install snippet, examples, props and notes from one registry.
-
-Inspired by [uispace.dev](https://uispace.dev/) (small, independently usable components
-you can browse and own), [ui-sdk.dev](https://ui-sdk.dev/docs) (behaviors and primitives
-kept separate from presentation) and [daisyUI](https://daisyui.com/components/) (semantic
-component classes grouped by UI role). We deliberately do not use shadcn components or
-compile to multiple frameworks, and the current packages are presentational enough that
-they do not need a behavior core yet — revisit `@ui-sdk/core` when we add menus,
-popovers or comboboxes.
+g-* is open source under the MIT license. I build and maintain it primarily for
+personal use across these projects. It is not a general-purpose library with an
+outside support or stability commitment, and its API evolves with those
+projects. See the playground's Introduction page for the full statement and
+credits.
 
 ## Packages
 
