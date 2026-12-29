@@ -145,8 +145,15 @@ The playground is deployed as a static-assets Cloudflare Worker named `graficos-
 (`playground/wrangler.json`) with the custom domain `ui.graficos.net`:
 
 - Live: https://ui.graficos.net
-- Deploy: `pnpm --dir playground run deploy` (builds the playground, then runs
+- Merges to `main` that touch `playground/`, `packages/` or the lockfile deploy
+  automatically via `.github/workflows/deploy.yml`. It needs a `CLOUDFLARE_API_TOKEN`
+  repo secret, an API token from the "Edit Cloudflare Workers" template scoped to
+  the graficos account.
+- Manual fallback: `pnpm --dir playground run deploy` (builds the playground, then runs
   `wrangler deploy`; requires `wrangler login` or `CLOUDFLARE_API_TOKEN`)
+
+The Worker has no Workers Builds connection in the Cloudflare dashboard; deploys go
+through GitHub Actions with the repo's pinned wrangler.
 
 ## Development
 
@@ -183,7 +190,7 @@ scripts/brand-assets.mjs regenerates the playground/public brand assets (mark + 
                         bundle) from the SVG masters and the g-theme palette
 test/                   vitest suites against the built packages + type imports
 .changeset/             changesets config + initial release changeset
-.github/workflows/      ci.yml + publish.yml (changesets/action v2)
+.github/workflows/      ci.yml, deploy.yml (playground to ui.graficos.net) + publish.yml (changesets/action v2)
 ```
 
 ### Adding a component, block or template
