@@ -1,6 +1,7 @@
 import type { Component } from 'vue'
 import HomePage from './pages/HomePage.vue'
 import IntroductionPage from './pages/IntroductionPage.vue'
+import BrandAssetsPage from './pages/BrandAssetsPage.vue'
 import AvatarDemo from './demos/AvatarDemo.vue'
 import BreadcrumbDemo from './demos/BreadcrumbDemo.vue'
 import ButtonDemo from './demos/ButtonDemo.vue'
@@ -84,6 +85,14 @@ export const pages: Page[] = [
     description: 'What g-* is, how it is grouped and the ideas it is built on.',
     kind: 'overview',
     custom: IntroductionPage,
+  },
+  {
+    slug: 'brand-assets',
+    name: 'Brand assets',
+    group: 'Overview',
+    description: 'The graficos mark, wordmark, favicons, og image and palette, downloadable as files or a zip bundle.',
+    kind: 'overview',
+    custom: BrandAssetsPage,
   },
   // Foundations
   {

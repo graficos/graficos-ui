@@ -154,7 +154,10 @@ The playground resolves workspace packages to their `src/` for hot reload, so it
 before running a build. It opens on a **Home** page and an **Introduction** page covering
 what the library is, its personal-first open-source scope, how packages are grouped and a
 dedicated **Credits & inspiration** section for [daisyUI](https://daisyui.com/components/),
-[Zernonia's uispace](https://uispace.dev/) and [UI SDK](https://ui-sdk.dev/docs).
+[Zernonia's uispace](https://uispace.dev/) and [UI SDK](https://ui-sdk.dev/docs). A
+**Brand assets** page in the same group lists the mark, wordmark, palette, favicons and
+social images, each downloadable alone or as a zip bundle. Regenerate them with
+`node scripts/brand-assets.mjs`.
 
 The sidebar groups packages like daisyUI's component docs: Overview, Foundations, Actions,
 Data display, Navigation, Layout, Templates. Every component page shows the install
@@ -201,6 +204,9 @@ packages/
 playground/             Vite Vue app, registry-driven docs grouped by daisyUI categories
 scripts/build.mjs       topological Vite lib build + vue-tsc declarations; keeps @graficos/*
                         imports external in JS and bundles imported atom CSS
+scripts/brand-assets.mjs regenerates the playground/public brand assets (mark + wordmark
+                        variants, favicons, og image, avatar, PWA manifest colours, zip
+                        bundle) from the SVG masters and the g-theme palette
 test/                   vitest suites against the built packages + type imports
 .changeset/             changesets config + initial release changeset
 .github/workflows/      ci.yml + publish.yml (changesets/action v2)
