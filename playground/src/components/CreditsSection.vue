@@ -10,7 +10,7 @@ const credits = [
     href: 'https://daisyui.com/components/',
     tag: 'Component groups',
     description:
-      'The semantic component approach and the docs grouping we mirror: Actions, Data display, Navigation and Layout, plus our own Foundations and Templates groups.',
+      'The semantic component approach and the docs grouping we mirror: Actions, Data input, Data display, Navigation and Layout, plus our own Foundations and Templates groups.',
   },
   {
     name: 'uispace',
@@ -24,7 +24,7 @@ const credits = [
     href: 'https://ui-sdk.dev/docs',
     tag: 'Behaviors & primitives',
     description:
-      'Separating behaviors and primitives from presentation. Today’s g-* packages are presentational; that split is the model for future menus, popovers and comboboxes.',
+      'Separating behaviors and primitives from presentation. g-select ports UI SDK’s combobox and listbox keyboard, typeahead and popup behaviors into a presentational Vue component; that split is the model for future menus and popovers.',
   },
 ]
 </script>

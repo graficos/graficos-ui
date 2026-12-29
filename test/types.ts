@@ -13,6 +13,7 @@ import { GLogo } from '@graficos/g-logo'
 import { GPageLayout } from '@graficos/g-page-layout'
 import { GPatternEdges, type PatternEdge } from '@graficos/g-pattern-edges'
 import { GSectionTitle } from '@graficos/g-section-title'
+import { GSelect, type SelectItem, type SelectOption } from '@graficos/g-select'
 import { GTag } from '@graficos/g-tag'
 import { GThemeSwitcher, useColorMode, type ColorMode } from '@graficos/g-theme-switcher'
 import { GTime } from '@graficos/g-time'
@@ -32,6 +33,7 @@ const components: Component[] = [
   GPageLayout,
   GPatternEdges,
   GSectionTitle,
+  GSelect,
   GTag,
   GThemeSwitcher,
   GTime,
@@ -42,9 +44,22 @@ const items: BreadcrumbItem[] = [{ label: 'Home', href: '/' }, { label: 'Post' }
 const headerLinks: HeaderLink[] = [{ label: 'Blog', href: '/blog', active: true }]
 const footerLinks: FooterLink[] = [{ label: 'Docs', href: '/docs' }]
 const footerGroups: FooterGroup[] = [{ title: 'Navigation', links: footerLinks }]
+const selectItems: SelectItem[] = ['Free', { value: 'pro', label: 'Pro', disabled: true }]
+const selectOption: SelectOption = { value: 'pro', label: 'Pro' }
 const mode: ColorMode = 'system'
 const { preference, resolved, setPreference } = useColorMode()
 
 setPreference(mode)
 
-export { components, edge, footerGroups, footerLinks, headerLinks, items, preference, resolved }
+export {
+  components,
+  edge,
+  footerGroups,
+  footerLinks,
+  headerLinks,
+  items,
+  preference,
+  resolved,
+  selectItems,
+  selectOption,
+}

@@ -15,6 +15,7 @@ import { GLogo } from '@graficos/g-logo'
 import { GPageLayout } from '@graficos/g-page-layout'
 import { GPatternEdges } from '@graficos/g-pattern-edges'
 import { GSectionTitle } from '@graficos/g-section-title'
+import { GSelect } from '@graficos/g-select'
 import { GTag } from '@graficos/g-tag'
 import { GThemeSwitcher, useColorMode } from '@graficos/g-theme-switcher'
 import { GTime } from '@graficos/g-time'
@@ -575,5 +576,139 @@ describe('GSectionTitle divider', () => {
     expect(
       mount(GSectionTitle, { props: { title: 'Title', subtitle: 'Sub' } }).find('.g-section-title__divider').exists()
     ).toBe(true)
+  })
+})
+
+describe('GSelect', () => {
+  const items = [
+    { value: 'a', label: 'Alpha' },
+    { value: 'b', label: 'Beta' },
+    { value: 'c', label: 'Gamma' },
+  ]
+  const options = () => [...document.body.querySelectorAll<HTMLElement>('.g-select__option')]
+
+  it('renders the selected label, placeholder and trigger attributes', () => {
+    const wrapper = mount(GSelect, {
+      props: { items, modelValue: 'b', name: 'letter' },
+      attrs: { class: 'custom', 'aria-label': 'Pick a letter', id: 'pick' },
+    })
+    const trigger = wrapper.get('button')
+    expect(trigger.classes()).toEqual(['g-select', 'custom'])
+    expect(trigger.attributes('role')).toBe('combobox')
+    expect(trigger.attributes('aria-label')).toBe('Pick a letter')
+    expect(trigger.attributes('id')).toBe('pick')
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+    expect(trigger.text()).toContain('Beta')
+    expect(wrapper.get('input[type="hidden"]').attributes('name')).toBe('letter')
+    expect(wrapper.get('input[type="hidden"]').attributes('value')).toBe('b')
+    expect(document.body.querySelector('.g-select__listbox')).toBeNull()
+
+    const empty = mount(GSelect, { props: { items: ['Free', 'Pro'], placeholder: 'Choose a plan' } })
+    expect(empty.get('button').text()).toContain('Choose a plan')
+    expect(empty.get('button').attributes('data-placeholder')).toBe('')
+    wrapper.unmount()
+    empty.unmount()
+  })
+
+  it('opens on click, highlights the selected option and selects with click', async () => {
+    const wrapper = mount(GSelect, { props: { items, modelValue: 'a' }, attachTo: document.body })
+    const trigger = wrapper.get('button')
+    await trigger.trigger('click')
+    await flushPromises()
+
+    expect(trigger.attributes('aria-expanded')).toBe('true')
+    const listbox = document.body.querySelector<HTMLElement>('.g-select__listbox')!
+    expect(trigger.attributes('aria-controls')).toBe(listbox.id)
+    expect(options().map((option) => option.textContent?.trim())).toEqual(['Alpha', 'Beta', 'Gamma'])
+    expect(options()[0]!.getAttribute('aria-selected')).toBe('true')
+    expect(options()[0]!.hasAttribute('data-highlighted')).toBe(true)
+    expect(trigger.attributes('aria-activedescendant')).toBe(options()[0]!.id)
+
+    options()[2]!.click()
+    await flushPromises()
+    expect(wrapper.emitted('update:modelValue')).toEqual([['c']])
+    expect(wrapper.emitted('change')).toEqual([['c']])
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+    expect(document.body.querySelector('.g-select__listbox')).toBeNull()
+    wrapper.unmount()
+  })
+
+  it('navigates with the keyboard, skips disabled options and closes with Escape', async () => {
+    const wrapper = mount(GSelect, {
+      props: {
+        items: [
+          { value: 'a', label: 'Alpha' },
+          { value: 'b', label: 'Beta', disabled: true },
+          { value: 'c', label: 'Gamma' },
+        ],
+        modelValue: 'a',
+      },
+      attachTo: document.body,
+    })
+    const trigger = wrapper.get('button')
+
+    await trigger.trigger('keydown', { key: 'ArrowDown' })
+    await flushPromises()
+    expect(options()[0]!.hasAttribute('data-highlighted')).toBe(true)
+
+    await trigger.trigger('keydown', { key: 'ArrowDown' })
+    await flushPromises()
+    expect(options()[1]!.getAttribute('aria-disabled')).toBe('true')
+    expect(options()[2]!.hasAttribute('data-highlighted')).toBe(true)
+    expect(trigger.attributes('aria-activedescendant')).toBe(options()[2]!.id)
+
+    await trigger.trigger('keydown', { key: 'Escape' })
+    await flushPromises()
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+    expect(wrapper.emitted('change')).toBeUndefined()
+
+    await trigger.trigger('keydown', { key: 'End' })
+    await flushPromises()
+    await trigger.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+    expect(wrapper.emitted('change')).toEqual([['c']])
+    wrapper.unmount()
+  })
+
+  it('supports typeahead while open and closed', async () => {
+    const closed = mount(GSelect, { props: { items, modelValue: 'a' } })
+    await closed.get('button').trigger('keydown', { key: 'g' })
+    await flushPromises()
+    expect(closed.emitted('change')).toEqual([['c']])
+    expect(closed.get('button').attributes('aria-expanded')).toBe('false')
+    closed.unmount()
+
+    const open = mount(GSelect, { props: { items, modelValue: 'a' }, attachTo: document.body })
+    const trigger = open.get('button')
+    await trigger.trigger('click')
+    await flushPromises()
+    await trigger.trigger('keydown', { key: 'b' })
+    await flushPromises()
+    expect(options()[1]!.hasAttribute('data-highlighted')).toBe(true)
+    await trigger.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+    expect(open.emitted('change')).toEqual([['b']])
+    open.unmount()
+  })
+
+  it('closes on an outside press and ignores a disabled select', async () => {
+    const wrapper = mount(GSelect, { props: { items, modelValue: 'a' }, attachTo: document.body })
+    const trigger = wrapper.get('button')
+    await trigger.trigger('click')
+    await flushPromises()
+    document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+    await flushPromises()
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+
+    const disabled = mount(GSelect, {
+      props: { items, modelValue: 'a', disabled: true, name: 'letter' },
+    })
+    expect(disabled.get('button').attributes('disabled')).toBeDefined()
+    expect(disabled.get('input[type="hidden"]').attributes('disabled')).toBeDefined()
+    expect(disabled.get('input[type="hidden"]').attributes('value')).toBe('a')
+    await disabled.get('button').trigger('click')
+    expect(disabled.get('button').attributes('aria-expanded')).toBe('false')
+    wrapper.unmount()
+    disabled.unmount()
   })
 })

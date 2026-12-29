@@ -37,6 +37,7 @@
     "@graficos/g-page-layout": "workspace:*",
     "@graficos/g-pattern-edges": "workspace:*",
     "@graficos/g-section-title": "workspace:*",
+    "@graficos/g-select": "workspace:*",
     "@graficos/g-tag": "workspace:*",
     "@graficos/g-theme": "workspace:*",
     "@graficos/g-theme-switcher": "workspace:*",
