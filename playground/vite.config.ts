@@ -17,6 +17,7 @@ const packages = [
   'g-page-layout',
   'g-pattern-edges',
   'g-section-title',
+  'g-select',
   'g-tag',
   'g-theme-switcher',
   'g-time',

@@ -16,6 +16,7 @@ import LogoDemo from './demos/LogoDemo.vue'
 import PageLayoutDemo from './demos/PageLayoutDemo.vue'
 import PatternEdgesDemo from './demos/PatternEdgesDemo.vue'
 import SectionTitleDemo from './demos/SectionTitleDemo.vue'
+import SelectDemo from './demos/SelectDemo.vue'
 import TagDemo from './demos/TagDemo.vue'
 import ThemeDemo from './demos/ThemeDemo.vue'
 import ThemeSwitcherDemo from './demos/ThemeSwitcherDemo.vue'
@@ -37,6 +38,7 @@ export type ComponentGroup =
   | 'Overview'
   | 'Foundations'
   | 'Actions'
+  | 'Data input'
   | 'Data display'
   | 'Navigation'
   | 'Layout'
@@ -151,6 +153,73 @@ import { GButton } from '@graficos/g-button'`,
       { name: 'href', type: 'string', description: 'Renders an anchor instead of a button.' },
       { name: 'type', type: "'button' | 'submit' | 'reset'", default: "'button'", description: 'Native button type (ignored when href is set).' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the button; links get aria-disabled and leave the tab order.' },
+    ],
+  },
+  {
+    slug: 'g-select',
+    kind: 'component',
+    name: 'g-select',
+    group: 'Data input',
+    description: 'Accessible select with a popup listbox, keyboard navigation, typeahead and form support.',
+    install: install('@graficos/g-select'),
+    importCode: `import '@graficos/g-select/style.css'
+import { GSelect } from '@graficos/g-select'`,
+    demo: SelectDemo,
+    examples: [
+      {
+        title: 'Quick start',
+        code: `<script setup lang="ts">
+import { ref } from 'vue'
+import '@graficos/g-select/style.css'
+import { GSelect } from '@graficos/g-select'
+
+const region = ref('europe')
+const regions = [
+  { value: 'global', label: 'Worldwide' },
+  { value: 'europe', label: 'Europe' },
+]
+</script>
+
+<template>
+  <label>
+    Region
+    <GSelect v-model="region" :items="regions" />
+  </label>
+</template>`,
+      },
+      {
+        title: 'String items, placeholder and disabled option',
+        code: `<GSelect v-model="plan" :items="['Free', 'Pro', 'Team']" placeholder="Select a plan" />
+
+<GSelect
+  v-model="country"
+  :items="[
+    { value: 'fr', label: 'France' },
+    { value: 'dk', label: 'Denmark', disabled: true },
+  ]"
+/>`,
+      },
+      {
+        title: 'Form submission',
+        code: `<form>
+  <GSelect v-model="region" name="region" :items="regions" />
+  <button type="submit">Save</button>
+</form>`,
+      },
+    ],
+    props: [
+      { name: 'modelValue', type: 'string | null', description: 'Selected value. Use v-model.' },
+      { name: 'items', type: "(string | { value: string; label: string; disabled?: boolean })[]", default: '[]', description: 'Options shown in the popup list.' },
+      { name: 'placeholder', type: 'string', default: "'Select an option'", description: 'Text shown while nothing is selected.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the trigger.' },
+      { name: 'name', type: 'string', description: 'Renders a hidden input with the selected value for forms.' },
+    ],
+    notes: [
+      'Emits update:modelValue and change (both with the new value).',
+      'Attributes such as id, class, style, aria-label and aria-labelledby go to the trigger button, so a wrapping label names the select.',
+      'Keyboard: arrows, Home/End, PageUp/PageDown, Enter, Space, Escape, Tab, Alt+ArrowUp and typeahead. Closed trigger typing selects the next match without opening the list.',
+      'The popup teleports to body, flips above the trigger when space below is short and closes on outside press.',
+      'Trigger uses role="combobox" with aria-expanded, aria-controls and aria-activedescendant; options use role="option" and aria-selected.',
     ],
   },
   {

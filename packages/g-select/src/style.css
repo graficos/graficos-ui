@@ -1,0 +1,138 @@
+@import '@graficos/g-theme/tokens.css';
+
+@layer components {
+  .g-select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 10rem;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--g-border-strong);
+    border-radius: var(--g-radius);
+    background-color: var(--g-bg-elevated);
+    color: var(--g-text);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .g-select:hover:not(:disabled) {
+    border-color: var(--g-accent);
+  }
+
+  .g-select[aria-expanded='true'] {
+    border-color: var(--g-accent);
+  }
+
+  .g-select:focus-visible {
+    outline: 2px solid var(--g-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .g-select:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .g-select[data-placeholder] .g-select__value {
+    color: var(--g-text-muted);
+  }
+
+  .g-select__value {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .g-select__chevron {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    color: var(--g-text-muted);
+    transition: transform 150ms ease;
+  }
+
+  .g-select[aria-expanded='true'] .g-select__chevron {
+    transform: rotate(180deg);
+  }
+
+  .g-select__listbox {
+    position: fixed;
+    z-index: 1000;
+    max-width: min(22rem, calc(100vw - 1rem));
+    margin: 0;
+    padding: 0.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--g-border-strong);
+    border-radius: var(--g-radius);
+    background-color: var(--g-bg-elevated);
+    color: var(--g-text);
+    box-shadow:
+      0 1px 0 color-mix(in oklab, var(--g-color-blue-graphite) 14%, transparent),
+      0 18px 36px -22px color-mix(in oklab, var(--g-color-corbeau) 55%, transparent);
+    font-family: var(--g-font-sans);
+    list-style: none;
+  }
+
+  .g-select__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: 3px;
+    color: var(--g-text);
+    line-height: 1.4;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .g-select__option.is-highlighted {
+    background-color: color-mix(in oklab, var(--g-accent) 16%, transparent);
+  }
+
+  .g-select__option.is-selected {
+    font-weight: 600;
+  }
+
+  .g-select__option.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .g-select__option.is-disabled.is-highlighted {
+    background-color: transparent;
+  }
+
+  .g-select__option-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .g-select__check {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    color: var(--g-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-select,
+  .g-select__chevron {
+    transition: none;
+  }
+}

@@ -12,7 +12,7 @@ const slugFromHash = () => window.location.hash.replace(/^#\/?/, '') || pages[0]
 const activeSlug = ref(typeof window === 'undefined' ? pages[0]!.slug : slugFromHash())
 const activePage = computed(() => pages.find((page) => page.slug === activeSlug.value) ?? pages[0]!)
 
-const groupOrder: ComponentGroup[] = ['Overview', 'Foundations', 'Actions', 'Data display', 'Navigation', 'Layout', 'Templates']
+const groupOrder: ComponentGroup[] = ['Overview', 'Foundations', 'Actions', 'Data input', 'Data display', 'Navigation', 'Layout', 'Templates']
 
 const groups = computed(() =>
   groupOrder

@@ -27,6 +27,12 @@ credits.
 | [`@graficos/g-button`](packages/g-button/README.md) | Pill button, solid and dashed variants | `graficos.net` `.pill-button`, nuxt-comments CTAs |
 | [`@graficos/g-theme-switcher`](packages/g-theme-switcher/README.md) | Light/system/dark switcher with view transitions + `useColorMode` ("Theme Controller") | `graficos.net` `ThemeSwitcher` + `useThemeTransition`, nuxt-comments `ThemeToggle` |
 
+### Data input
+
+| Package | What it does | Extracted from |
+| --- | --- | --- |
+| [`@graficos/g-select`](packages/g-select/README.md) | Accessible select (combobox + listbox) with keyboard navigation, typeahead and form support | New for ShipTarget filters and Inspector controls; behaviors inspired by UI SDK Select |
+
 ### Data display
 
 | Package | What it does | Extracted from |
@@ -134,7 +140,7 @@ social images, each downloadable alone or as a zip bundle. Regenerate them with
 `node scripts/brand-assets.mjs`.
 
 The sidebar groups packages like daisyUI's component docs: Overview, Foundations, Actions,
-Data display, Navigation, Layout, Templates. Every component page shows the install
+Data input, Data display, Navigation, Layout, Templates. Every component page shows the install
 command, import, live demo, examples, props table, notes and a link to the package README.
 Template demos render inside a fixed-height frame so the full-page layouts fit in the docs
 shell.

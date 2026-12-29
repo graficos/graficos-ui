@@ -154,6 +154,9 @@ importers:
       '@graficos/g-section-title':
         specifier: workspace:*
         version: link:packages/g-section-title
+      '@graficos/g-select':
+        specifier: workspace:*
+        version: link:packages/g-select
       '@graficos/g-tag':
         specifier: workspace:*
         version: link:packages/g-tag
@@ -335,6 +338,15 @@ importers:
         specifier: ^3.5.0
         version: 3.5.48(typescript@5.9.3)
 
+  packages/g-select:
+    dependencies:
+      '@graficos/g-theme':
+        specifier: workspace:^
+        version: link:../g-theme
+      vue:
+        specifier: ^3.5.0
+        version: 3.5.48(typescript@5.9.3)
+
   packages/g-tag:
     dependencies:
       '@graficos/g-theme':
@@ -408,6 +420,9 @@ importers:
       '@graficos/g-section-title':
         specifier: workspace:*
         version: link:../packages/g-section-title
+      '@graficos/g-select':
+        specifier: workspace:*
+        version: link:../packages/g-select
       '@graficos/g-tag':
         specifier: workspace:*
         version: link:../packages/g-tag

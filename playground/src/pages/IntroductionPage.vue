@@ -20,6 +20,11 @@ const groups = [
     ],
   },
   {
+    name: 'Data input',
+    description: 'Controls for choosing values.',
+    packages: [{ name: 'g-select', href: '#/g-select' }],
+  },
+  {
     name: 'Data display',
     description: 'Surfaces, badges and content presentation.',
     packages: [
@@ -104,7 +109,7 @@ import { GButton } from '@graficos/g-button'
       <h2 class="pg-section__title">What is g-*?</h2>
       <p class="intro-text">
         g-* is the shared visual language of graficos.net and the nuxt-comments docs, extracted
-        into 18 independent packages under the <code>@graficos</code> npm scope. Every package
+        into 19 independent packages under the <code>@graficos</code> npm scope. Every package
         starts with <code>g-</code> and can be installed on its own: install the theme once,
         then any atom, block or template you need.
       </p>
@@ -114,9 +119,9 @@ import { GButton } from '@graficos/g-button'
     <section class="intro-section">
       <h2 class="pg-section__title">How the library is grouped</h2>
       <p class="intro-text">
-        Components follow the way daisyUI organises its component docs — Actions, Data display,
-        Navigation and Layout — with Foundations and Templates added for tokens and page
-        layouts. Feedback, Data input and Mockup are left out until we have components for them.
+        Components follow the way daisyUI organises its component docs — Actions, Data input,
+        Data display, Navigation and Layout — with Foundations and Templates added for tokens
+        and page layouts. Feedback and Mockup are left out until we have components for them.
       </p>
       <div class="intro-groups">
         <GCard v-for="group in groups" :key="group.name" class="intro-group">
