@@ -201,20 +201,9 @@ test/                   vitest suites against the built packages + type imports
 
 ### Adding a component, block or template
 
-1. Copy an existing `packages/g-*` folder: rename `package.json` to `@graficos/g-<name>`
-   (keep `dependencies: { "@graficos/g-theme": "workspace:^" }` and
-   `peerDependencies: { "vue": "^3.5.0" }`; add any atom packages the block composes),
-   keep `tsconfig.json`.
-2. Add `src/<Name>.vue`, `src/index.ts` (`import './style.css'`, export named `G<Name>`
-   and default) and `src/style.css` (`@import '@graficos/g-theme/tokens.css';`
-   + `@import '@graficos/g-atom/style.css';` for composed atoms + `.g-*` classes using
-   tokens).
-3. Write `README.md` (install, usage, props, slots, notes).
-4. Add all packages as devDependency of the root `package.json` and the playground
-   (`workspace:*`), add it to `playground/src/main.ts` and `playground/vite.config.ts`,
-   add a demo + registry entry in `playground/src/registry.ts` with the right daisyUI
-   group, and add a test.
-5. Run `pnpm changeset` for a minor bump.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full checklist: package layout,
+playground wiring, tests, changeset, first-publish bootstrap and trusted
+publisher setup through the `npm trust` CLI.
 
 ## Releasing
 
@@ -225,26 +214,17 @@ automatically (`updateInternalDependencies: "patch"`).
 ```bash
 pnpm changeset          # describe the change and pick the packages
 pnpm version-packages   # apply version bumps and changelogs
-pnpm release            # build + changeset publish
+pnpm release            # build + changeset publish (manual fallback)
 ```
 
-The first version PR bumped every package to `0.1.0`. On push to `main`,
-`.github/workflows/publish.yml` opens/updates the version PR or publishes the packed
-packages.
+On push to `main`, `.github/workflows/publish.yml` opens or updates the **Version
+Packages** pull request; merging it packs and publishes the packages through OIDC
+trusted publishing.
 
-**First publish (npm bootstrap):** npm only lets you add a trusted publisher (OIDC) to a
-package that already exists, so the very first `0.1.0` publish has to run from a machine
-logged in to npm (`npm login`, or an npm token in the environment):
-
-```bash
-npm login --auth-type=web
-pnpm release
-```
-
-After the packages exist on npm, add a GitHub Actions trusted publisher **per package**
-(owner `graficos`, repository `graficos-ui`, workflow `publish.yml`, allowed action
-`npm publish`) — on npmjs.com under each package's Settings → Trusted publishing, or with
-the `npm trust` CLI — so subsequent version PRs publish without tokens.
+New packages need a one-time manual bootstrap publish with `pnpm publish` (never
+`npm publish`, which leaves `workspace:^` in the tarball) and a trusted publisher
+configured with `npm trust github`. See [CONTRIBUTING.md](CONTRIBUTING.md#first-publish-bootstrap)
+for the exact commands and verification steps.
 
 ## License
 
